@@ -4,12 +4,10 @@ Todo lo que falta para publicar. Los datos se cambian en **`src/config/site.ts`*
 
 ## Datos del negocio (`src/config/site.ts`)
 
-Ya cargados: WhatsApp, correo, horario e Instagram.
+Ya cargados: agenda (Reservo, con UTM), WhatsApp, correo, horario e Instagram.
 
 | Dato | Campo | Dónde se usa | Qué pasa mientras falta |
 |---|---|---|---|
-| URL pública de la agenda online | `agendaUrl` | Todos los botones "Agendar" (header, hero, servicios, CTA final, /enlaces) | Los botones apuntan a `#pendiente-agenda` |
-| ¿La agenda acepta parámetros UTM? | `agendaAceptaUtm` | Botones "Agendar" | Queda en `false`: no se agregan UTM. Pruébalo abriendo `tu-agenda?utm_source=web` y, si funciona, ponlo en `true` |
 | Duración aproximada de la visita | `duracionVisita` | Pregunta frecuente "¿Cuánto dura la visita?" | Respuesta genérica + marcador TODO |
 | Medios de pago | `mediosDePago` | Pregunta frecuente "¿Cómo se paga?" | Marcador TODO; la pregunta no va al schema FAQPage |
 | Facebook | `redes.facebook` | Footer, `sameAs` | No aparece el ícono |
@@ -36,7 +34,6 @@ Ya cargados: WhatsApp, correo, horario e Instagram.
 
 - **Revisión de un abogado** de ambas políticas (borrador según Ley 19.628 y Ley 21.719).
 - Definir quién es el responsable del tratamiento (persona natural o sociedad) y qué datos de identificación corresponde publicar.
-- Nombre del proveedor de la agenda online.
 - Plazos de conservación de los datos.
 - Fecha de "última actualización".
 

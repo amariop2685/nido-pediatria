@@ -23,9 +23,9 @@ export const site = {
     experiencia:
       "Más de 12 años atendiendo niños en Chile, en urgencias, atención primaria y consulta ambulatoria.",
   },
-  agendaUrl: "TODO: URL pública de la agenda online de la doctora",
+  agendaUrl: "https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4PX", // Reservo
   /** Pon true solo si comprobaste que la agenda acepta ?utm_... sin romperse. */
-  agendaAceptaUtm: false,
+  agendaAceptaUtm: true, // probado el 2026-11-29: Reservo carga igual con ?utm_*
   whatsapp: "56958858725",
   whatsappMensaje: "Hola Capi, quiero agendar una visita de la Dra. Angela para mi hijo/a.",
   email: "hola@nidopediatria.cl",
