@@ -19,7 +19,7 @@
 - [ ] Validar el JSON-LD de Inicio, una página de servicio y Preguntas frecuentes en el [Rich Results Test](https://search.google.com/test/rich-results) y en el [Schema Markup Validator](https://validator.schema.org/).
 - [ ] Alta en [Google Search Console](https://search.google.com/search-console) (propiedad de dominio o por meta tag) y envío de `https://nidopediatria.cl/sitemap-index.xml`.
 - [ ] Solicitar indexación de Inicio y de las 5 páginas de servicio.
-- [ ] Crear la ficha de **Google Business Profile** como "empresa de área de servicio" (sin dirección visible), con las 4 comunas, la categoría "Pediatra", el horario, el teléfono y el enlace con UTM de `ENLACES-REDES.md`.
+- [ ] Crear la ficha de **Google Business Profile** como "empresa de área de servicio" (sin dirección visible), con las 5 comunas (incluida Macul), la categoría "Pediatra", el horario, el teléfono y el enlace con UTM de `ENLACES-REDES.md`.
 - [ ] Pedir las primeras **reseñas reales** en Google a familias atendidas (nunca reseñas inventadas ni incentivadas).
 
 ## Redes y vista previa

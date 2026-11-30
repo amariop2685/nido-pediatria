@@ -11,7 +11,7 @@ import { site } from "../config/site";
 import { servicios } from "../data/servicios";
 import { paginas } from "../data/paginas";
 import { faqGenerales } from "../data/faq";
-import { url, whatsappUrl } from "../lib/links";
+import { url, whatsappUrl, comunasTexto } from "../lib/links";
 import { schemaNegocio, schemaDoctora, schemaFAQ } from "../lib/schema";
 import portada from "../assets/fotos/portada-doctora.jpg";
 import visita from "../assets/fotos/visita-domicilio.jpg";
@@ -39,8 +39,8 @@ const incluye = [
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="eyebrow">Médico especialista en Pediatría · Santiago</span>
-        <h1>Pediatra a domicilio en Santiago: <span class="accent">la consulta, en la tranquilidad de tu casa</span></h1>
+        <span class="eyebrow">Médico especialista en Pediatría</span>
+        <h1>Pediatra a domicilio: <span class="accent">la consulta, en la tranquilidad de tu casa</span></h1>
         <p class="lead">Sin salas de espera ni traslados con fiebre. La {site.doctora.nombreCorto} atiende a tu hijo o hija en su propio espacio, con tiempo para escucharte.</p>
         <div class="btn-row">
           <BotonAgenda seccion="hero" />
@@ -134,7 +134,7 @@ const incluye = [
       </div>
       <div class="cobertura">
         <span class="eyebrow">Cobertura</span>
-        <h2>Pediatra a domicilio en Ñuñoa, Providencia, La Reina y Las Condes</h2>
+        <h2>Pediatra a domicilio en {comunasTexto()}</h2>
         <p>Vamos a tu casa en estas comunas de Santiago. Si vives cerca y no ves tu comuna, escríbenos y lo conversamos.</p>
         <ul class="chips">{site.comunas.map((c) => <li>{c}</li>)}</ul>
         <Horario />

@@ -118,7 +118,7 @@ No es un 301 real, por eso la opción (a) es mejor para SEO.
 
 1. En [business.google.com](https://business.google.com) crea el perfil con el nombre real del negocio y la categoría principal **"Pediatra"**.
 2. Cuando pregunte si los clientes visitan una ubicación, responde **No**: así queda como **empresa de área de servicio**, sin dirección visible.
-3. Agrega como área de servicio Ñuñoa, Providencia, La Reina y Las Condes.
+3. Agrega como área de servicio las comunas de `site.comunas` (Ñuñoa, Providencia, La Reina, Las Condes y Macul).
 4. Completa el horario, el teléfono y el sitio web con el enlace con UTM de `ENLACES-REDES.md`.
 5. Verifica el perfil (Google suele pedir un video o una llamada).
 6. Pide reseñas a familias reales atendidas. Nunca las ofrezcas a cambio de descuentos.

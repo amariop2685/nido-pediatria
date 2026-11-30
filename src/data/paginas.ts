@@ -3,6 +3,7 @@
  * Las páginas de servicio toman estos datos de servicios.ts.
  */
 import { servicios } from "./servicios";
+import { comunasTexto } from "../lib/links";
 
 export interface PaginaSEO {
   ruta: string;
@@ -18,7 +19,7 @@ export const paginas = {
     ruta: "/",
     title: "Pediatra a domicilio en Santiago | Nido Pediatría",
     description:
-      "Pediatra a domicilio en Santiago: control sano y enfermedades agudas en casa, sin salas de espera. Ñuñoa, Providencia, La Reina y Las Condes. Agenda hoy.",
+      "Pediatra a domicilio en Santiago: control sano y enfermedades agudas en casa. Ñuñoa, Providencia, La Reina, Las Condes y Macul. Agenda tu visita hoy.",
     ogTitulo: "Pediatra a domicilio en Santiago",
   },
   doctora: {
@@ -32,8 +33,8 @@ export const paginas = {
     ruta: "/zona-de-atencion/",
     title: "Pediatra a domicilio Ñuñoa, Providencia, Las Condes | Nido",
     description:
-      "Pediatra a domicilio en Ñuñoa, Providencia, La Reina y Las Condes. Revisa la zona de atención de Nido Pediatría en Santiago y agenda tu visita online.",
-    ogTitulo: "Pediatra a domicilio en Ñuñoa, Providencia, La Reina y Las Condes",
+      "Pediatra a domicilio en Ñuñoa, Providencia, La Reina, Las Condes y Macul. Revisa la zona de atención de Nido Pediatría en Santiago y agenda tu visita.",
+    ogTitulo: `Pediatra a domicilio en ${comunasTexto()}`,
   },
   faq: {
     ruta: "/preguntas-frecuentes/",

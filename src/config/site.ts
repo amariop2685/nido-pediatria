@@ -43,7 +43,7 @@ export const site = {
   duracionVisita: "TODO",
   /** Medios de pago aceptados. */
   mediosDePago: "TODO",
-  comunas: ["Ñuñoa", "Providencia", "La Reina", "Las Condes"],
+  comunas: ["Ñuñoa", "Providencia", "La Reina", "Las Condes", "Macul"],
   redes: {
     instagram: "https://www.instagram.com/nido_pediatria/",
     facebook: "TODO",
