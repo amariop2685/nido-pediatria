@@ -2,14 +2,11 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// Producción con dominio propio (sin base):
-const SITE = "https://nidopediatria.cl";
-const BASE = undefined;
-
-// Para probar en GitHub Pages ANTES de tener dominio, comenta las dos líneas de arriba,
-// descomenta estas y borra public/CNAME mientras tanto:
-// const SITE = "https://<usuario>.github.io";
-// const BASE = "/<repo>";
+// Por defecto: dominio propio, sin base.
+// Mientras el dominio no esté activo, el workflow de GitHub define SITE_URL y BASE_PATH
+// para publicar en https://<usuario>.github.io/<repo>/ (ver .github/workflows/deploy.yml).
+const SITE = process.env.SITE_URL || "https://nidopediatria.cl";
+const BASE = process.env.BASE_PATH || undefined;
 
 export default defineConfig({
   site: SITE,

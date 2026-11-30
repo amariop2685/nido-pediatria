@@ -6,6 +6,7 @@ import BotonAgenda from "../components/BotonAgenda.astro";
 import BotonWhatsApp from "../components/BotonWhatsApp.astro";
 import FaqLista from "../components/FaqLista.astro";
 import DoctoraResumen from "../components/DoctoraResumen.astro";
+import Horario from "../components/Horario.astro";
 import { site } from "../config/site";
 import { servicios } from "../data/servicios";
 import { paginas } from "../data/paginas";
@@ -136,6 +137,7 @@ const incluye = [
         <h2>Pediatra a domicilio en Ñuñoa, Providencia, La Reina y Las Condes</h2>
         <p>Vamos a tu casa en estas comunas de Santiago. Si vives cerca y no ves tu comuna, escríbenos y lo conversamos.</p>
         <ul class="chips">{site.comunas.map((c) => <li>{c}</li>)}</ul>
+        <Horario />
         <p><a href={url("/zona-de-atencion/")}>Ver zona de atención <Icon name="arrowRight" class="inline-icon" /></a></p>
       </div>
     </div>
@@ -225,7 +227,7 @@ const incluye = [
   .price { font-size: clamp(2.5rem, 2rem + 2vw, 3.25rem); margin: 0; }
   .price-card .checks { margin: 1.25rem 0; }
   .small { font-size: var(--fs-sm); }
-  .cobertura .chips { margin: 1.25rem 0 1.5rem; }
+  .cobertura .chips { margin: 1.25rem 0 0; }
   :global(.inline-icon) { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
 
   .center { text-align: center; justify-content: center; }

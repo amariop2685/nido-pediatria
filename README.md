@@ -53,9 +53,9 @@ node scripts/auditar.mjs           # revisa en dist/ títulos, descripciones, H1
 4. En **Settings → Pages → Custom domain** escribe `nidopediatria.cl` y guarda. El archivo `public/CNAME` ya lo contiene.
 5. Cuando el DNS esté listo y GitHub emita el certificado, activa **Enforce HTTPS**.
 
-### Probar antes de tener dominio
+### Antes de tener el dominio activo
 
-En `astro.config.mjs` comenta `SITE`/`BASE` de producción y descomenta la variante `https://<usuario>.github.io` + `/<repo>`, y borra `public/CNAME` mientras tanto. Todas las rutas internas funcionan con ambas variantes. Las URL canónicas y las de la imagen para redes siempre apuntan a `nidopediatria.cl`, así que la vista previa en redes recién funcionará con el dominio activo.
+Mientras `nidopediatria.cl` no apunte a GitHub, el workflow publica en `https://amariop2685.github.io/nido-pediatria/` usando las variables `SITE_URL` y `BASE_PATH` (bloque `env` en `.github/workflows/deploy.yml`). **Cuando el dominio esté activo, borra ese bloque `env`** y configura el dominio en Settings → Pages. Todas las rutas internas funcionan con ambas variantes. Las URL canónicas y las de la imagen para redes siempre apuntan a `nidopediatria.cl`, así que la vista previa en redes recién funcionará con el dominio activo.
 
 ## DNS en NIC Chile
 

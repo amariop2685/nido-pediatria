@@ -26,23 +26,26 @@ export const site = {
   agendaUrl: "TODO: URL pública de la agenda online de la doctora",
   /** Pon true solo si comprobaste que la agenda acepta ?utm_... sin romperse. */
   agendaAceptaUtm: false,
-  whatsapp: "TODO: número en formato 569XXXXXXXX",
+  whatsapp: "56958858725",
   whatsappMensaje: "Hola Capi, quiero agendar una visita de la Dra. Angela para mi hijo/a.",
-  email: "TODO",
+  email: "hola@nidopediatria.cl",
   precioConsulta: "$70.000",
-  horario: "TODO", // ej. "Lunes a sábado, 9:00 a 20:00"
+  horario: "Lunes a jueves de 18:30 a 20:00 · Sábados y domingos de 9:00 a 16:00",
   /**
    * Horario para Google (schema.org). Déjalo vacío hasta confirmar `horario`.
    * Ejemplo: [{ dias: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], abre: "09:00", cierra: "20:00" }]
    */
-  horarioEstructurado: [] as { dias: string[]; abre: string; cierra: string }[],
+  horarioEstructurado: [
+    { dias: ["Monday", "Tuesday", "Wednesday", "Thursday"], abre: "18:30", cierra: "20:00" },
+    { dias: ["Saturday", "Sunday"], abre: "09:00", cierra: "16:00" },
+  ] as { dias: string[]; abre: string; cierra: string }[],
   /** Duración aproximada de la visita. TODO: confirmar con la doctora. */
   duracionVisita: "TODO",
   /** Medios de pago aceptados. */
   mediosDePago: "TODO",
   comunas: ["Ñuñoa", "Providencia", "La Reina", "Las Condes"],
   redes: {
-    instagram: "TODO: https://instagram.com/nidopediatria",
+    instagram: "https://www.instagram.com/nido_pediatria/",
     facebook: "TODO",
     tiktok: "TODO",
   },

@@ -1,0 +1,20 @@
+---
+/** Bloque de horario de atención (desde site.horario, separado por " · "). */
+import { site, pendiente } from "../config/site";
+import Icon from "./Icon.astro";
+import Todo from "./Todo.astro";
+const lineas = pendiente(site.horario) ? [] : site.horario.split(" · ");
+---
+<div class="horario">
+  <span class="icon-bubble"><Icon name="clock" /></span>
+  <div>
+    <p class="horario-titulo">Horario de atención</p>
+    {lineas.length ? <ul>{lineas.map((l) => <li>{l}</li>)}</ul> : <Todo texto="horario" />}
+  </div>
+</div>
+<style>
+  .horario { display: flex; gap: 1rem; align-items: flex-start; border: 1px solid var(--color-border); border-radius: 18px; padding: 1rem 1.1rem; margin: 1.25rem 0; background: #fff; }
+  .horario-titulo { font-weight: 700; color: var(--color-primary); margin: 0 0 .2rem; }
+  .horario ul { list-style: none; padding: 0; margin: 0; color: var(--color-text-muted); }
+  .horario .icon-bubble { width: 44px; height: 44px; border-radius: 12px; }
+</style>

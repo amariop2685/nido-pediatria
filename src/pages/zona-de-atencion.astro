@@ -4,6 +4,7 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import BotonAgenda from "../components/BotonAgenda.astro";
 import BotonWhatsApp from "../components/BotonWhatsApp.astro";
 import Icon from "../components/Icon.astro";
+import Horario from "../components/Horario.astro";
 import { paginas } from "../data/paginas";
 import { site } from "../config/site";
 import { comunasTexto } from "../lib/links";
@@ -25,6 +26,9 @@ const p = paginas.zona;
           <li><Icon name="mapPin" /><span><strong>Pediatra a domicilio en {c}</strong></span></li>
         ))}
       </ul>
+
+      <h2>Horario</h2>
+      <Horario />
 
       <h2>¿Vives en otra comuna?</h2>
       <p>Si estás cerca de estas comunas, escríbenos por WhatsApp antes de agendar y te confirmamos si podemos llegar a tu dirección.</p>

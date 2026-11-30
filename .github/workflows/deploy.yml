@@ -17,6 +17,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # TEMPORAL: publica en https://amariop2685.github.io/nido-pediatria/ mientras
+    # nidopediatria.cl no apunte a GitHub. Cuando el dominio esté activo y configurado
+    # en Settings → Pages, BORRA este bloque "env" completo.
+    env:
+      SITE_URL: https://amariop2685.github.io
+      BASE_PATH: /nido-pediatria
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6

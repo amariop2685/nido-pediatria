@@ -38,6 +38,11 @@ export const faqExtra: FAQ[] = [
     a: `El valor de la consulta a domicilio es ${site.precioConsulta}.`,
   },
   {
+    q: "¿En qué horario atienden?",
+    a: pendiente(site.horario) ? "" : `${site.horario.replace(" · ", ". ")}.`,
+    todo: pendiente(site.horario) ? "horario de atención" : undefined,
+  },
+  {
     q: "¿Cómo agendo una hora?",
     a: "Puedes elegir día y hora en la agenda online, disponible las 24 horas, o escribirnos por WhatsApp. Te confirmamos la visita antes de ir a tu casa.",
   },
