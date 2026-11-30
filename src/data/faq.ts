@@ -1,6 +1,7 @@
 /** Preguntas frecuentes generales (Inicio y /preguntas-frecuentes). Los TODO se muestran como marcador visible. */
 import { site, pendiente } from "../config/site";
 import { comunasTexto } from "../lib/links";
+import { requisitosTexto } from "./requisitos";
 
 export interface FAQ { q: string; a: string; todo?: string }
 
@@ -15,6 +16,10 @@ export const faqGenerales: FAQ[] = [
   {
     q: "¿Puedo pedir reembolso a mi Isapre o seguro?",
     a: "Al final de la visita te entregamos la boleta para que solicites el reembolso en tu Isapre o seguro complementario. El monto que te devuelvan depende de tu plan, así que te recomendamos consultarlo directamente con ellos.",
+  },
+  {
+    q: "¿Qué se necesita en casa para la visita?",
+    a: requisitosTexto,
   },
   {
     q: "¿Qué comunas cubren?",
@@ -47,8 +52,8 @@ export const faqExtra: FAQ[] = [
     a: "Puedes elegir día y hora en la agenda online, disponible las 24 horas, o escribirnos por WhatsApp. Te confirmamos la visita antes de ir a tu casa.",
   },
   {
-    q: "¿Qué debo tener listo para la visita?",
-    a: "Un lugar cómodo y con buena luz para examinar a tu hijo, el carnet de control y de vacunas, y los exámenes, informes o medicamentos que esté usando.",
+    q: "¿Qué documentos debo tener a mano?",
+    a: "El carnet de control y de vacunas, y los exámenes, informes o medicamentos que tu hijo esté usando.",
   },
   {
     q: "¿Entregan receta?",

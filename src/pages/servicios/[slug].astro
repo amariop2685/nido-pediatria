@@ -6,6 +6,7 @@ import BotonAgenda from "../../components/BotonAgenda.astro";
 import BotonWhatsApp from "../../components/BotonWhatsApp.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import FaqLista from "../../components/FaqLista.astro";
+import RequisitosVisita from "../../components/RequisitosVisita.astro";
 import { servicios, type Servicio } from "../../data/servicios";
 import { site } from "../../config/site";
 import { url, comunasTexto } from "../../lib/links";
@@ -78,7 +79,8 @@ const esControlSano = s.slug === "control-sano-a-domicilio";
 
         <h2>Cómo es la visita</h2>
         {s.visita.map((t) => <p>{t}</p>)}
-        <p>Atendemos a domicilio en {comunasTexto()}. El valor de la consulta es {site.precioConsulta} y al final recibes la boleta para pedir el reembolso según tu plan.</p>
+        <RequisitosVisita nivel="h3" compacto />
+        <p class="mt-req">Atendemos a domicilio en {comunasTexto()}. El valor de la consulta es {site.precioConsulta} y al final recibes la boleta para pedir el reembolso según tu plan.</p>
 
         <h2>Preguntas frecuentes</h2>
         <FaqLista faqs={s.faqs} />
@@ -126,6 +128,7 @@ const esControlSano = s.slug === "control-sano-a-domicilio";
   .srv-grid .prose h2:first-child { margin-top: 0; }
   .aviso { display: flex; gap: .75rem; padding: 1rem 1.25rem; border: 1px solid var(--color-border); border-left: 4px solid var(--color-accent); border-radius: var(--radius-sm); background: #fff; }
   .aviso :global(svg) { width: 22px; height: 22px; color: var(--color-accent); flex: none; margin-top: 3px; }
+  .mt-req { margin-top: 1.5rem; }
   .sticky { position: sticky; top: calc(var(--header-h) + 24px); }
   .aside-title { font-size: 1.35rem; margin-bottom: .4rem; }
   .price-inline { color: var(--color-primary); font-size: 1.15rem; }

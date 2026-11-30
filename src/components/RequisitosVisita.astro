@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+import { requisitosVisita } from "../data/requisitos";
+interface Props { titulo?: string; nivel?: "h2" | "h3"; intro?: string; compacto?: boolean }
+const {
+  titulo = "Requisitos para la atención a domicilio",
+  nivel = "h2",
+  intro = "Para que la visita sea segura y la evaluación sea completa, en tu casa necesitamos:",
+  compacto = false,
+} = Astro.props;
+const H = nivel;
+---
+<div class:list={["requisitos", { "requisitos--compacto": compacto }]}>
+  <H class="req-titulo">{titulo}</H>
+  <p class="req-intro">{intro}</p>
+  <ul class="req-lista">
+    {requisitosVisita.map((r) => (
+      <li><span class="icon-bubble"><Icon name={r.icon} /></span><span><strong>{r.titulo}</strong><span class="req-texto">{r.texto}</span></span></li>
+    ))}
+  </ul>
+</div>
+<style>
+  .requisitos { border: 1px solid var(--color-border); border-top: 4px solid var(--color-accent); border-radius: var(--radius-card); padding: 1.75rem; background: #fff; }
+  .req-titulo { margin-bottom: .4rem; }
+  .req-intro { color: var(--color-text-muted); }
+  .req-lista { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1rem 1.5rem; }
+  @media (min-width: 640px) { .req-lista { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .requisitos:not(.requisitos--compacto) .req-lista { grid-template-columns: repeat(3, 1fr); } }
+  .req-lista li { display: flex; gap: .85rem; align-items: flex-start; margin: 0; }
+  .req-lista strong { display: block; color: var(--color-primary); line-height: 1.35; }
+  .req-texto { display: block; color: var(--color-text-muted); font-size: var(--fs-sm); line-height: 1.5; margin-top: .15rem; }
+  .req-lista .icon-bubble { width: 44px; height: 44px; border-radius: 12px; }
+  .req-lista .icon-bubble :global(svg) { width: 22px; height: 22px; }
+  .requisitos--compacto { padding: 1.25rem; }
+  .requisitos--compacto .req-titulo { font-size: 1.25rem; margin-top: 0; }
+</style>
