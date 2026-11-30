@@ -8,6 +8,7 @@ import FaqLista from "../components/FaqLista.astro";
 import DoctoraResumen from "../components/DoctoraResumen.astro";
 import Horario from "../components/Horario.astro";
 import RequisitosVisita from "../components/RequisitosVisita.astro";
+import AvisoAnulacion from "../components/AvisoAnulacion.astro";
 import { site } from "../config/site";
 import { servicios } from "../data/servicios";
 import { paginas } from "../data/paginas";
@@ -114,6 +115,7 @@ const incluye = [
         ))}
       </ol>
       <div class="req-wrap"><RequisitosVisita nivel="h3" /></div>
+      <div class="aviso-wrap"><AvisoAnulacion /></div>
       <div class="btn-row center"><BotonAgenda seccion="como_funciona" texto="Elegir día y hora" /></div>
     </div>
   </section>
@@ -163,6 +165,7 @@ const incluye = [
     <div class="container narrow center">
       <h2 id="t-final">Agenda hoy la visita de <span class="accent">tu pediatra</span></h2>
       <p class="lead">Elige el día y la hora que te acomoden. Nosotros vamos a tu casa.</p>
+      <div class="aviso-final"><AvisoAnulacion /></div>
       <div class="btn-row center">
         <BotonAgenda seccion="cta_final" texto="Ver horas disponibles" />
         <BotonWhatsApp seccion="cta_final" variante="secondary" mensaje="Hola Capi, quiero ver horas disponibles con la Dra. Angela." />
@@ -222,7 +225,9 @@ const incluye = [
   .step { position: relative; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 1.5rem; }
   .step h3 { margin: 1rem 0 .4rem; }
   .step p { color: var(--color-text-muted); margin: 0; }
-  .req-wrap { margin-bottom: 2.5rem; }
+  .req-wrap { margin-bottom: 1.25rem; }
+  .aviso-wrap { max-width: 760px; margin: 0 auto 2rem; }
+  .aviso-final { max-width: 640px; margin: 0 auto 1.5rem; }
   .req-wrap :global(.req-titulo) { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.7rem); }
   .step-num { position: absolute; top: 1.25rem; right: 1.5rem; font-family: var(--font-title); font-weight: 700; font-size: 2rem; color: var(--color-primary); opacity: .9; }
 

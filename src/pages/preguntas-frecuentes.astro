@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
+import AvisoAnulacion from "../components/AvisoAnulacion.astro";
 import FaqLista from "../components/FaqLista.astro";
 import BotonAgenda from "../components/BotonAgenda.astro";
 import BotonWhatsApp from "../components/BotonWhatsApp.astro";
@@ -20,6 +21,7 @@ const todas = [...faqGenerales, ...faqExtra];
       <h1>Preguntas frecuentes sobre el pediatra a domicilio</h1>
       <p class="lead">Si no encuentras tu respuesta, escríbenos por WhatsApp y te ayudamos.</p>
       <FaqLista faqs={todas} />
+      <div class="aviso-pre"><AvisoAnulacion /></div>
       <div class="btn-row mt">
         <BotonAgenda seccion="faq" />
         <BotonWhatsApp seccion="faq" variante="secondary" mensaje="Hola Capi, tengo una pregunta sobre la visita a domicilio." />
@@ -27,4 +29,5 @@ const todas = [...faqGenerales, ...faqExtra];
     </div>
   </section>
 </Base>
-<style>.mt { margin-top: 2rem; }</style>
+<style>.mt { margin-top: 2rem; }  .aviso-pre { margin: 1.5rem auto 1rem; max-width: 640px; }
+</style>

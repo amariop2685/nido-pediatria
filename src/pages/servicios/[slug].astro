@@ -7,6 +7,7 @@ import BotonWhatsApp from "../../components/BotonWhatsApp.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import FaqLista from "../../components/FaqLista.astro";
 import RequisitosVisita from "../../components/RequisitosVisita.astro";
+import AvisoAnulacion from "../../components/AvisoAnulacion.astro";
 import { servicios, type Servicio } from "../../data/servicios";
 import { site } from "../../config/site";
 import { url, comunasTexto } from "../../lib/links";
@@ -94,6 +95,7 @@ const esControlSano = s.slug === "control-sano-a-domicilio";
             <BotonAgenda seccion="servicio_lateral" />
             <BotonWhatsApp seccion="servicio_lateral" mensaje={s.whatsappMensaje} />
           </div>
+          <div class="aside-aviso"><AvisoAnulacion compacto /></div>
         </div>
       </aside>
     </div>
@@ -132,6 +134,7 @@ const esControlSano = s.slug === "control-sano-a-domicilio";
   .sticky { position: sticky; top: calc(var(--header-h) + 24px); }
   .aside-title { font-size: 1.35rem; margin-bottom: .4rem; }
   .price-inline { color: var(--color-primary); font-size: 1.15rem; }
+  .aside-aviso { margin-top: 1rem; }
   .aside-btns { display: grid; gap: .6rem; margin-top: 1rem; }
   .aside-btns :global(.btn) { width: 100%; }
   .otros { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }

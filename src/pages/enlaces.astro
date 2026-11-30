@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Todo from "../components/Todo.astro";
+import AvisoAnulacion from "../components/AvisoAnulacion.astro";
 import { paginas } from "../data/paginas";
 import { site } from "../config/site";
 import { url, agendaUrl, whatsappUrl, redesActivas } from "../lib/links";
@@ -28,6 +29,7 @@ const wa = whatsappUrl("Hola Capi, te escribo desde el enlace de redes. Quiero a
     </div>
     <ul class="links">
       <li><a class="btn btn--primary" href={ag} target={ext(ag) ? "_blank" : undefined} rel={ext(ag) ? "noopener" : undefined} data-ev="click_agendar" data-sec="enlaces"><Icon name="calendar" />Agendar hora online</a></li>
+      <li><AvisoAnulacion compacto /></li>
       <li><a class="btn btn--whatsapp" href={wa} target={ext(wa) ? "_blank" : undefined} rel={ext(wa) ? "noopener" : undefined} data-ev="click_whatsapp" data-sec="enlaces"><Icon name="whatsapp" />Escribir por WhatsApp</a></li>
       <li><a class="btn btn--secondary" href={url("/#servicios")}><Icon name="stethoscope" />Ver servicios</a></li>
       <li><a class="btn btn--secondary" href={url("/la-doctora/")}><Icon name="award" />Conoce a la doctora</a></li>

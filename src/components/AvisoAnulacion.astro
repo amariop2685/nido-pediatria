@@ -1,0 +1,24 @@
+---
+/** Aviso de anulación: se muestra junto a los botones de agendar, antes de pagar en Reservo. */
+import { site } from "../config/site";
+import { url } from "../lib/links";
+import Icon from "./Icon.astro";
+interface Props { compacto?: boolean }
+const { compacto = false } = Astro.props;
+---
+<div class:list={["aviso-anulacion", { compacto }]} role="note">
+  <Icon name="clock" />
+  <p>
+    <strong>Si no puedes recibir la visita, anula con al menos {site.anulacionAnticipacion} de anticipación.</strong>
+    {" "}Así la doctora no se traslada en vano y otra familia puede usar esa hora. Te devolvemos el total pagado, según la Ley 19.496 del Consumidor.
+    {" "}<a href={url("/preguntas-frecuentes/")}>Más detalles</a>
+  </p>
+</div>
+<style>
+  .aviso-anulacion { display: flex; gap: .75rem; align-items: flex-start; background: #FBF1EE; border: 1px solid #EBCFC6; border-radius: 16px; padding: .9rem 1.1rem; font-size: var(--fs-sm); line-height: 1.55; color: var(--color-text); text-align: left; }
+  .aviso-anulacion :global(svg) { width: 22px; height: 22px; color: var(--color-accent); flex: none; margin-top: 1px; }
+  .aviso-anulacion p { margin: 0; }
+  .aviso-anulacion strong { color: var(--color-accent); }
+  .aviso-anulacion a { white-space: nowrap; }
+  .compacto { padding: .75rem .9rem; font-size: var(--fs-xs); }
+</style>
