@@ -40,9 +40,11 @@ export const site = {
     { dias: ["Saturday", "Sunday"], abre: "09:00", cierra: "16:00" },
   ] as { dias: string[]; abre: string; cierra: string }[],
   /** Duración aproximada de la visita. TODO: confirmar con la doctora. */
-  duracionVisita: "TODO",
+  duracionVisita: "al menos 30 minutos",
   /** Medios de pago aceptados. */
-  mediosDePago: "TODO",
+  mediosDePago: "El pago se hace por adelantado, en línea, al reservar tu hora en la agenda online.",
+  /** Rango de edad que atiende la doctora. */
+  edadAtencion: "desde recién nacidos hasta los 14 años",
   comunas: ["Ñuñoa", "Providencia", "La Reina", "Las Condes", "Macul"],
   redes: {
     instagram: "https://www.instagram.com/nido_pediatria/",

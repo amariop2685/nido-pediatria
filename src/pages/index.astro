@@ -21,7 +21,7 @@ import logo from "../assets/logo.svg";
 
 const p = paginas.inicio;
 const pasos = [
-  { icon: "calendar", titulo: "Elige día y hora", texto: "Reserva en la agenda online, disponible las 24 horas, los 7 días de la semana." },
+  { icon: "calendar", titulo: "Elige día y hora", texto: "Reserva y paga en línea en la agenda online, disponible las 24 horas, los 7 días de la semana." },
   { icon: "chat", titulo: "Te confirmamos", texto: "Recibes la confirmación de tu visita y te contamos qué tener listo." },
   { icon: "home", titulo: "Consulta en casa", texto: "Evaluación completa, indicaciones claras y receta electrónica si corresponde." },
   { icon: "receipt", titulo: "Seguimiento", texto: "Te entregamos la boleta para pedir el reembolso según tu plan y resolvemos dudas posteriores." },
@@ -131,6 +131,7 @@ const incluye = [
         <h2 id="t-valor" class="price">{site.precioConsulta}</h2>
         <p class="muted">Consulta pediátrica a domicilio</p>
         <ul class="checks">{incluye.map((t) => <li><Icon name="checkCircle" />{t}</li>)}</ul>
+        <p class="small muted">Se paga por adelantado al reservar online. Atendemos {site.edadAtencion}, y la visita dura {site.duracionVisita}.</p>
         <p class="small muted">El monto del reembolso depende de tu Isapre o seguro y de tu plan. Te recomendamos consultarlo directamente con ellos.</p>
         <BotonAgenda seccion="valor" texto="Agendar visita" />
       </div>

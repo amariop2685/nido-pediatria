@@ -4,12 +4,10 @@ Todo lo que falta para publicar. Los datos se cambian en **`src/config/site.ts`*
 
 ## Datos del negocio (`src/config/site.ts`)
 
-Ya cargados: agenda (Reservo, con UTM), WhatsApp, correo, horario e Instagram.
+Ya cargados: agenda (Reservo, con UTM), WhatsApp, correo, horario, Instagram, edades (recién nacidos a 14 años), duración (mín. 30 min) y pago por adelantado.
 
 | Dato | Campo | Dónde se usa | Qué pasa mientras falta |
 |---|---|---|---|
-| Duración aproximada de la visita | `duracionVisita` | Pregunta frecuente "¿Cuánto dura la visita?" | Respuesta genérica + marcador TODO |
-| Medios de pago | `mediosDePago` | Pregunta frecuente "¿Cómo se paga?" | Marcador TODO; la pregunta no va al schema FAQPage |
 | Facebook | `redes.facebook` | Footer, `sameAs` | No aparece el ícono |
 | TikTok | `redes.tiktok` | Footer, /enlaces, `sameAs` | No aparece el ícono |
 | ID de GA4 (`G-XXXX`) | `analytics.ga4` | Analítica (tras consentimiento) | No se carga |
@@ -26,12 +24,12 @@ Ya cargados: agenda (Reservo, con UTM), WhatsApp, correo, horario e Instagram.
 |---|---|---|
 | **Revisión clínica de las 5 páginas de servicio** | `src/data/servicios.ts` | Borrador médico general. Cada página lleva `<!-- REVISAR: validar con la doctora -->` en el HTML |
 | Revisión clínica de las preguntas frecuentes | `src/data/faq.ts` | Incluye el texto sobre reembolso |
-| Rango de edad que atiende la doctora | `src/data/faq.ts` (`faqExtra`) | Pregunta "¿Atienden a recién nacidos?" sin respuesta |
 | Bio personal de la doctora en sus palabras | `src/pages/la-doctora.astro` | Marcador TODO en la sección Experiencia |
 | Ilustración final de Capi | `src/assets/capi.svg` | La actual es una v1 simple; reemplazar manteniendo el nombre y el `viewBox` cuadrado |
 
 ## Legal (`src/pages/politica-de-privacidad.astro` y `politica-de-cookies.astro`)
 
+- **Revisión de un abogado** de la respuesta "¿Puedo anular mi hora?" (`src/data/faq.ts`, derecho a retracto Ley 19.496 art. 3 bis) y de que Reservo muestre esa condición antes del pago.
 - **Revisión de un abogado** de ambas políticas (borrador según Ley 19.628 y Ley 21.719).
 - Definir quién es el responsable del tratamiento (persona natural o sociedad) y qué datos de identificación corresponde publicar.
 - Plazos de conservación de los datos.

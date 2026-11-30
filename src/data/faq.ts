@@ -10,12 +10,16 @@ export const faqGenerales: FAQ[] = [
     q: "¿Cuánto dura la visita?",
     a: pendiente(site.duracionVisita)
       ? "La visita se hace con tiempo para conversar, examinar a tu hijo y resolver tus dudas sin apuro."
-      : `La visita dura aproximadamente ${site.duracionVisita}, con tiempo para conversar, examinar a tu hijo y resolver tus dudas sin apuro.`,
+      : `La visita dura ${site.duracionVisita}, con tiempo para conversar, examinar a tu hijo y resolver tus dudas sin apuro.`,
     todo: pendiente(site.duracionVisita) ? "duración aproximada de la visita" : undefined,
   },
   {
     q: "¿Puedo pedir reembolso a mi Isapre o seguro?",
     a: "Al final de la visita te entregamos la boleta para que solicites el reembolso en tu Isapre o seguro complementario. El monto que te devuelvan depende de tu plan, así que te recomendamos consultarlo directamente con ellos.",
+  },
+  {
+    q: "¿Hasta qué edad atienden?",
+    a: `Atendemos ${site.edadAtencion}.`,
   },
   {
     q: "¿Qué se necesita en casa para la visita?",
@@ -29,6 +33,10 @@ export const faqGenerales: FAQ[] = [
     q: "¿Cómo se paga?",
     a: pendiente(site.mediosDePago) ? "" : site.mediosDePago,
     todo: pendiente(site.mediosDePago) ? "medios de pago aceptados" : undefined,
+  },
+  {
+    q: "¿Puedo anular mi hora?",
+    a: `Sí. Como la hora se reserva y se paga en línea, tienes derecho a retracto según la Ley 19.496 sobre Protección de los Derechos de los Consumidores: puedes anularla sin indicar el motivo dentro de los 10 días siguientes a la reserva, siempre que sea antes de la visita. Te devolvemos el total pagado, en un plazo máximo de 45 días. Para anular, escríbenos por WhatsApp o a ${site.email}.`,
   },
   {
     q: "¿Qué hago si es una urgencia?",
@@ -58,10 +66,5 @@ export const faqExtra: FAQ[] = [
   {
     q: "¿Entregan receta?",
     a: "Sí. Si tu hijo necesita medicamentos, recibes una receta electrónica con las indicaciones.",
-  },
-  {
-    q: "¿Atienden a recién nacidos?",
-    a: "",
-    todo: "rango de edad que atiende la doctora (¿desde recién nacidos hasta adolescentes?)",
   },
 ];
