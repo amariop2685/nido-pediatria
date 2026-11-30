@@ -1,0 +1,80 @@
+---
+import { url } from "../lib/links";
+import BotonAgenda from "./BotonAgenda.astro";
+import Icon from "./Icon.astro";
+import logo from "../assets/logo.svg?raw";
+
+const actual = Astro.url.pathname;
+const items = [
+  { href: url("/#servicios"), texto: "Servicios" },
+  { href: url("/#como-funciona"), texto: "Cómo funciona" },
+  { href: url("/la-doctora/"), texto: "La doctora" },
+  { href: url("/preguntas-frecuentes/"), texto: "Preguntas" },
+];
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={url("/")} aria-label="Nido Pediatría, ir al inicio">
+      <Fragment set:html={logo.replace("<svg", '<svg aria-hidden="true" width="150" height="50"').replace(/ role="img" aria-label="[^"]*"/, "")} />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+      <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+    </button>
+    <nav id="menu-principal" class="main-nav" aria-label="Principal">
+      <ul>
+        {items.map((it) => (
+          <li><a href={it.href} aria-current={it.href === actual ? "page" : undefined}>{it.texto}</a></li>
+        ))}
+      </ul>
+      <BotonAgenda seccion="header" texto="Agendar visita" class="nav-cta" />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--color-border); backdrop-filter: saturate(1.4) blur(8px); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1rem; }
+  .brand { display: flex; align-items: center; min-height: 44px; }
+  .brand :global(svg) { width: 138px; height: auto; }
+  .menu-toggle { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--color-border); border-radius: 14px; background: #fff; color: var(--color-primary); cursor: pointer; }
+  .menu-toggle :global(svg) { width: 26px; height: 26px; }
+  .menu-toggle :global(.i-close), .menu-toggle[aria-expanded="true"] :global(.i-open) { display: none; }
+  .menu-toggle[aria-expanded="true"] :global(.i-close) { display: block; }
+  .main-nav { display: none; }
+  .main-nav ul { list-style: none; margin: 0; padding: 0; }
+  .main-nav a:not(.btn) { color: var(--color-text); text-decoration: none; font-weight: 600; display: block; padding: .75rem .25rem; }
+  .main-nav a:not(.btn):hover, .main-nav a[aria-current="page"] { color: var(--color-accent); }
+
+  @media (max-width: 959px) {
+    .main-nav.is-open {
+      display: block; position: absolute; left: 0; right: 0; top: var(--header-h);
+      background: #fff; border-bottom: 1px solid var(--color-border); padding: .5rem var(--gutter) 1.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .main-nav li + li { border-top: 1px solid var(--color-border); }
+    .main-nav .nav-cta { width: 100%; margin-top: .75rem; }
+  }
+  @media (min-width: 960px) {
+    .brand :global(svg) { width: 156px; }
+    .menu-toggle { display: none; }
+    .main-nav { display: flex; align-items: center; gap: 1.75rem; }
+    .main-nav ul { display: flex; gap: 1.5rem; }
+    .main-nav .nav-cta { min-height: 44px; padding: .6rem 1.25rem; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.getElementById("menu-principal");
+  if (btn && nav) {
+    const cerrar = () => { btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Abrir menú"); nav.classList.remove("is-open"); };
+    btn.addEventListener("click", () => {
+      const abrir = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(abrir));
+      btn.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+      nav.classList.toggle("is-open", abrir);
+    });
+    nav.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) cerrar(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { cerrar(); btn.focus(); } });
+  }
+</script>

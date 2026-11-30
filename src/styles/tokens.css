@@ -1,0 +1,46 @@
+/* Design tokens — colores, tipografía, radios y espacios centralizados */
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/lora-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/lora-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/nunito-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/nunito-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/nunito-sans-latin-700-normal.woff2") format("woff2"); }
+
+/* Fallbacks métricos para minimizar CLS mientras cargan las fuentes */
+@font-face { font-family: "Lora Fallback"; src: local("Georgia"), local("Times New Roman"); size-adjust: 104%; ascent-override: 96%; descent-override: 26%; }
+@font-face { font-family: "Nunito Sans Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 99%; ascent-override: 101%; descent-override: 35%; }
+
+:root {
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F3F5FA;
+  --color-primary: #1F2D5C;
+  --color-primary-hover: #16204A;
+  --color-accent: #B8432E;
+  --color-heart: #D9694B;
+  --color-border: #E3E7F0;
+  --color-text: #1B2240;
+  --color-text-muted: #535B75;
+  --color-whatsapp: #1B8247; /* el #1F8F4E original da 4,1:1 con blanco (no cumple AA en texto normal) */
+  --color-whatsapp-hover: #166B3A;
+
+  --font-title: "Lora", "Lora Fallback", Georgia, serif;
+  --font-body: "Nunito Sans", "Nunito Sans Fallback", Arial, sans-serif;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.1875rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: clamp(1.625rem, 1.2rem + 1.8vw, 2.375rem);
+  --fs-h1: clamp(2rem, 1.35rem + 2.9vw, 3.25rem);
+
+  --radius-card: 24px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 6px 24px rgba(31, 45, 92, 0.08);
+
+  --space-section: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --container: 1180px;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --header-h: 72px;
+}

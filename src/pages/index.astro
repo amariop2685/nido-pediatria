@@ -1,0 +1,234 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import BotonAgenda from "../components/BotonAgenda.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+import FaqLista from "../components/FaqLista.astro";
+import DoctoraResumen from "../components/DoctoraResumen.astro";
+import { site } from "../config/site";
+import { servicios } from "../data/servicios";
+import { paginas } from "../data/paginas";
+import { faqGenerales } from "../data/faq";
+import { url, whatsappUrl } from "../lib/links";
+import { schemaNegocio, schemaDoctora, schemaFAQ } from "../lib/schema";
+import portada from "../assets/fotos/portada-doctora.jpg";
+import visita from "../assets/fotos/visita-domicilio.jpg";
+import retrato from "../assets/fotos/retrato-cuadrado.jpg";
+import logo from "../assets/logo.svg";
+
+const p = paginas.inicio;
+const pasos = [
+  { icon: "calendar", titulo: "Elige día y hora", texto: "Reserva en la agenda online, disponible las 24 horas, los 7 días de la semana." },
+  { icon: "chat", titulo: "Te confirmamos", texto: "Recibes la confirmación de tu visita y te contamos qué tener listo." },
+  { icon: "home", titulo: "Consulta en casa", texto: "Evaluación completa, indicaciones claras y receta electrónica si corresponde." },
+  { icon: "receipt", titulo: "Seguimiento", texto: "Te entregamos la boleta para pedir el reembolso según tu plan y resolvemos dudas posteriores." },
+] as const;
+const incluye = [
+  "Evaluación pediátrica completa en tu casa",
+  "Tiempo para conversar y resolver tus dudas",
+  "Indicaciones por escrito y receta electrónica si corresponde",
+  "Boleta para solicitar reembolso según tu plan",
+];
+---
+<Base title={p.title} description={p.description} ruta={p.ruta} ogSlug="inicio"
+  jsonLd={[schemaNegocio(retrato.src, logo.src), schemaDoctora(retrato.src), schemaFAQ(faqGenerales)]}>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Médico especialista en Pediatría · Santiago</span>
+        <h1>Pediatra a domicilio en Santiago: <span class="accent">la consulta, en la tranquilidad de tu casa</span></h1>
+        <p class="lead">Sin salas de espera ni traslados con fiebre. La {site.doctora.nombreCorto} atiende a tu hijo o hija en su propio espacio, con tiempo para escucharte.</p>
+        <div class="btn-row">
+          <BotonAgenda seccion="hero" />
+          <BotonWhatsApp seccion="hero" variante="secondary" mensaje="Hola Capi, vi la página de inicio y quiero agendar una visita de la Dra. Angela para mi hijo/a." />
+        </div>
+        <ul class="hero-trust">
+          <li><Icon name="award" />Especialista U. de Valparaíso</li>
+          <li><Icon name="shield" />Reg. Superintendencia de Salud N° {site.doctora.registroSIS}</li>
+          <li><Icon name="heartPulse" />Certificación PALS</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <div class="hero-arch">
+          <Picture src={portada} formats={["avif", "webp"]} widths={[320, 540]} sizes="(min-width: 960px) 460px, 84vw"
+            alt="La Dra. Angela Acosta, pediatra, sonriendo con delantal blanco y estetoscopio, con los brazos cruzados"
+            loading="eager" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="float-card float-card--a"><span class="icon-bubble"><Icon name="home" /></span><span><strong>Visita en tu hogar</strong><small>{site.comunas.join(" · ")}</small></span></div>
+        <div class="float-card float-card--b"><span class="icon-bubble"><Icon name="stethoscope" /></span><span><strong>+12 años</strong><small>atendiendo niños en Chile</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section section--alt" id="servicios" aria-labelledby="t-servicios">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Servicios</span>
+        <h2 id="t-servicios">Médico a domicilio para niños, <span class="accent">de la guagua al adolescente</span></h2>
+        <p class="lead">Atención pediátrica particular en Santiago, con la misma calidad de una consulta y la comodidad de tu casa.</p>
+      </div>
+      <ul class="cards-grid">
+        {servicios.map((s) => (
+          <li class="card service-card">
+            <span class="icon-bubble"><Icon name={s.icon} /></span>
+            <h3><a class="stretched" href={url(`/servicios/${s.slug}/`)}>{s.nombre}</a></h3>
+            <p>{s.resumen}</p>
+            <span class="more" aria-hidden="true">Ver más <Icon name="arrowRight" /></span>
+          </li>
+        ))}
+        <li class="card service-card service-card--cta">
+          <span class="icon-bubble"><Icon name="compass" /></span>
+          <h3>¿No sabes qué servicio necesitas?</h3>
+          <p>Escríbenos y te orientamos para que tu hijo reciba la atención adecuada.</p>
+          <BotonWhatsApp seccion="servicios_orientacion" texto="Escríbenos" mensaje="Hola Capi, no sé qué servicio necesito y quiero orientación." />
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="section" id="como-funciona" aria-labelledby="t-como">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Cómo funciona</span>
+        <h2 id="t-como">Agendar una visita es simple</h2>
+      </div>
+      <div class="band">
+        <Picture src={visita} formats={["avif", "webp"]} widths={[480, 800, 1152]} sizes="(min-width: 1180px) 1116px, 94vw"
+          alt="La pediatra examina con su estetoscopio a una bebé sonriente sentada en brazos de su mamá, en el living de su casa" />
+      </div>
+      <ol class="steps">
+        {pasos.map((paso, i) => (
+          <li class="step">
+            <span class="step-num" aria-hidden="true">{i + 1}</span>
+            <span class="icon-bubble"><Icon name={paso.icon} /></span>
+            <h3>{paso.titulo}</h3>
+            <p>{paso.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="btn-row center"><BotonAgenda seccion="como_funciona" texto="Elegir día y hora" /></div>
+    </div>
+  </section>
+
+  <!-- LA DOCTORA -->
+  <section class="section section--alt" id="la-doctora" aria-label="La doctora">
+    <div class="container"><DoctoraResumen /></div>
+  </section>
+
+  <!-- VALOR Y COBERTURA -->
+  <section class="section" id="valor" aria-labelledby="t-valor">
+    <div class="container valor-grid">
+      <div class="card price-card">
+        <span class="eyebrow">Valor de la consulta</span>
+        <h2 id="t-valor" class="price">{site.precioConsulta}</h2>
+        <p class="muted">Consulta pediátrica a domicilio</p>
+        <ul class="checks">{incluye.map((t) => <li><Icon name="checkCircle" />{t}</li>)}</ul>
+        <p class="small muted">El monto del reembolso depende de tu Isapre o seguro y de tu plan. Te recomendamos consultarlo directamente con ellos.</p>
+        <BotonAgenda seccion="valor" texto="Agendar visita" />
+      </div>
+      <div class="cobertura">
+        <span class="eyebrow">Cobertura</span>
+        <h2>Pediatra a domicilio en Ñuñoa, Providencia, La Reina y Las Condes</h2>
+        <p>Vamos a tu casa en estas comunas de Santiago. Si vives cerca y no ves tu comuna, escríbenos y lo conversamos.</p>
+        <ul class="chips">{site.comunas.map((c) => <li>{c}</li>)}</ul>
+        <p><a href={url("/zona-de-atencion/")}>Ver zona de atención <Icon name="arrowRight" class="inline-icon" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section class="section section--alt" id="preguntas" aria-labelledby="t-faq">
+    <div class="container narrow">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2 id="t-faq">Resolvemos tus dudas</h2>
+      </div>
+      <FaqLista faqs={faqGenerales} />
+      <p class="center mt"><a href={url("/preguntas-frecuentes/")}>Ver todas las preguntas <Icon name="arrowRight" class="inline-icon" /></a></p>
+    </div>
+  </section>
+
+  <!-- LLAMADO FINAL -->
+  <section class="section final-cta" aria-labelledby="t-final">
+    <div class="container narrow center">
+      <h2 id="t-final">Agenda hoy la visita de <span class="accent">tu pediatra</span></h2>
+      <p class="lead">Elige el día y la hora que te acomoden. Nosotros vamos a tu casa.</p>
+      <div class="btn-row center">
+        <BotonAgenda seccion="cta_final" texto="Ver horas disponibles" />
+        <BotonWhatsApp seccion="cta_final" variante="secondary" mensaje="Hola Capi, quiero ver horas disponibles con la Dra. Angela." />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) var(--space-section); overflow: hidden; }
+  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 3.5rem; } }
+  .hero-text .lead { max-width: 560px; margin-bottom: 1.75rem; }
+  .hero-trust { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: .6rem; font-size: var(--fs-sm); font-weight: 600; color: var(--color-text); }
+  @media (min-width: 640px) { .hero-trust { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; } }
+  .hero-trust li { display: flex; align-items: center; gap: .5rem; }
+  .hero-trust :global(svg) { width: 20px; height: 20px; color: var(--color-primary); flex: none; }
+
+  .hero-media { position: relative; max-width: 460px; width: 100%; margin-inline: auto; padding-bottom: 1rem; }
+  .hero-arch { border-radius: 999px 999px var(--radius-card) var(--radius-card); overflow: hidden; background: var(--color-bg-alt); aspect-ratio: 540 / 630; border: 1px solid var(--color-border); }
+  .hero-arch :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .float-card {
+    position: absolute; display: flex; align-items: center; gap: .75rem; background: #fff; border: 1px solid var(--color-border);
+    border-radius: 18px; padding: .65rem 1rem .65rem .65rem; box-shadow: var(--shadow-soft); font-size: var(--fs-sm); line-height: 1.3;
+  }
+  .float-card strong { display: block; color: var(--color-primary); }
+  .float-card small { color: var(--color-text-muted); font-size: var(--fs-xs); }
+  .float-card .icon-bubble { width: 42px; height: 42px; border-radius: 12px; }
+  .float-card .icon-bubble :global(svg) { width: 22px; height: 22px; }
+  .float-card--a { left: -8px; bottom: 18%; }
+  .float-card--b { right: -8px; bottom: 0; }
+  @media (min-width: 960px) { .float-card--a { left: -48px; } .float-card--b { right: -24px; } }
+
+  .cards-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+  .service-card { position: relative; display: flex; flex-direction: column; gap: .25rem; transition: border-color .2s, box-shadow .2s; }
+  .service-card:hover { border-color: var(--color-primary); box-shadow: var(--shadow-soft); }
+  .service-card h3 { margin: 1rem 0 .4rem; }
+  .service-card p { color: var(--color-text-muted); }
+  .stretched { color: inherit; text-decoration: none; }
+  .stretched::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .stretched:focus-visible { outline: none; }
+  .service-card:has(.stretched:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .more { margin-top: auto; display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--color-accent); }
+  .more :global(svg) { width: 18px; height: 18px; }
+  .service-card--cta { background: var(--color-bg-alt); border-style: dashed; }
+  .service-card--cta .icon-bubble { background: #fff; }
+  .service-card--cta .btn { margin-top: auto; align-self: flex-start; }
+
+  .band { border-radius: var(--radius-card); overflow: hidden; margin-bottom: 2.5rem; aspect-ratio: 16 / 7; background: var(--color-bg-alt); }
+  .band :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  @media (max-width: 639px) { .band { aspect-ratio: 4 / 3; } }
+  .steps { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; gap: 1.25rem; counter-reset: paso; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { position: relative; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 1.5rem; }
+  .step h3 { margin: 1rem 0 .4rem; }
+  .step p { color: var(--color-text-muted); margin: 0; }
+  .step-num { position: absolute; top: 1.25rem; right: 1.5rem; font-family: var(--font-title); font-weight: 700; font-size: 2rem; color: var(--color-primary); opacity: .9; }
+
+  .valor-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .valor-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .price-card { padding: 2rem; }
+  .price { font-size: clamp(2.5rem, 2rem + 2vw, 3.25rem); margin: 0; }
+  .price-card .checks { margin: 1.25rem 0; }
+  .small { font-size: var(--fs-sm); }
+  .cobertura .chips { margin: 1.25rem 0 1.5rem; }
+  :global(.inline-icon) { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
+
+  .center { text-align: center; justify-content: center; }
+  .mt { margin-top: 1.5rem; }
+  .final-cta h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); }
+</style>

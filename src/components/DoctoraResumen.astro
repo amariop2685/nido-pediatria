@@ -1,0 +1,43 @@
+---
+import { Picture } from "astro:assets";
+import retrato from "../assets/fotos/retrato-cuadrado.jpg";
+import { site } from "../config/site";
+import Icon from "./Icon.astro";
+interface Props { encabezado?: "h1" | "h2"; mostrarBoton?: boolean }
+const { encabezado = "h2", mostrarBoton = true } = Astro.props;
+const H = encabezado;
+const Sub = encabezado === "h1" ? "h2" : "h3";
+import { url } from "../lib/links";
+---
+<div class="doc-grid">
+  <div class="doc-foto">
+    <Picture src={retrato} formats={["avif", "webp"]} widths={[360, 560, 720]} sizes="(min-width: 960px) 460px, 92vw"
+      alt="Retrato de la Dra. Angela Acosta, pediatra, sonriendo con delantal blanco y estetoscopio" loading={encabezado === "h1" ? "eager" : "lazy"} fetchpriority={encabezado === "h1" ? "high" : undefined} />
+  </div>
+  <div>
+    <span class="eyebrow">La doctora</span>
+    <H class="doc-nombre">{site.doctora.nombre}</H>
+    <p class="doc-titulo">{site.doctora.titulo}</p>
+    <p>{site.doctora.experiencia} Hoy atiende a domicilio para que la consulta ocurra donde tu hijo se siente más seguro: en su casa.</p>
+    <Sub class="doc-sub">Formación</Sub>
+    <ul class="checks">
+      {site.doctora.formacion.map((f) => <li><Icon name="checkCircle" />{f}</li>)}
+    </ul>
+    <p class="doc-registro">
+      <Icon name="shield" />
+      <span>Registro Superintendencia de Salud N° <strong>{site.doctora.registroSIS}</strong>.
+      Puedes verificarlo en el <a href="https://rnpi.superdesalud.gob.cl/" target="_blank" rel="noopener">Registro Nacional de Prestadores Individuales<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>.</span>
+    </p>
+    {mostrarBoton && <a class="btn btn--secondary" href={url("/la-doctora/")}>Conoce más a la doctora <Icon name="arrowRight" /></a>}
+  </div>
+</div>
+<style>
+  .doc-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .doc-grid { grid-template-columns: 460px 1fr; gap: 4rem; } }
+  .doc-foto :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); background: var(--color-bg-alt); }
+  .doc-nombre { font-size: var(--fs-h2); margin-bottom: .25rem; }
+  .doc-titulo { color: var(--color-accent); font-weight: 700; }
+  .doc-sub { margin-top: 1.5rem; font-size: 1.1rem; font-weight: 600; }
+  .doc-registro { display: flex; gap: .6rem; align-items: flex-start; background: var(--color-bg-alt); border-radius: var(--radius-sm); padding: 1rem; margin: 1.5rem 0; font-size: var(--fs-sm); }
+  .doc-registro :global(svg) { width: 22px; height: 22px; color: var(--color-primary); flex: none; margin-top: 2px; }
+</style>

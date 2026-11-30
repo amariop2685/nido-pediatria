@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import { whatsappUrl } from "../lib/links";
+import { site } from "../config/site";
+interface Props { seccion: string; mensaje?: string; texto?: string; variante?: "whatsapp" | "secondary"; class?: string }
+const { seccion, mensaje = site.whatsappMensaje, texto = "Escribir por WhatsApp", variante = "whatsapp", class: cls } = Astro.props;
+const href = whatsappUrl(mensaje);
+const externo = href.startsWith("http");
+---
+<a class:list={["btn", `btn--${variante}`, cls]} href={href}
+  target={externo ? "_blank" : undefined} rel={externo ? "noopener" : undefined}
+  data-ev="click_whatsapp" data-sec={seccion}
+  title={externo ? undefined : "TODO: falta el número de WhatsApp (site.ts)"}>
+  <Icon name="whatsapp" />{texto}{externo && <span class="visually-hidden"> (se abre en una pestaña nueva)</span>}
+</a>

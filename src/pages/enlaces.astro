@@ -1,0 +1,50 @@
+---
+/** Página "link in bio" para Instagram y TikTok. noindex, fuera del sitemap. */
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Todo from "../components/Todo.astro";
+import { paginas } from "../data/paginas";
+import { site } from "../config/site";
+import { url, agendaUrl, whatsappUrl, redesActivas } from "../lib/links";
+import retrato from "../assets/fotos/retrato-cuadrado.jpg";
+import logo from "../assets/logo.svg?raw";
+
+const p = paginas.enlaces;
+const redes = redesActivas();
+const ig = redes.find((r) => r.red === "instagram");
+const tt = redes.find((r) => r.red === "tiktok");
+const ext = (h: string) => h.startsWith("http");
+const ag = agendaUrl("enlaces");
+const wa = whatsappUrl("Hola Capi, te escribo desde el enlace de redes. Quiero agendar una visita.");
+---
+<Base title={p.title} description={p.description} ruta={p.ruta} ogSlug="enlaces" noindex minimal>
+  <div class="links-page">
+    <div class="links-head">
+      <Image src={retrato} width={160} height={160} densities={[1, 2]} alt="Retrato de la Dra. Angela Acosta, pediatra" loading="eager" class="avatar" />
+      <Fragment set:html={logo.replace("<svg", '<svg width="150" height="50" class="links-logo"')} />
+      <h1 class="visually-hidden">Nido Pediatría: enlaces</h1>
+      <p><strong>{site.doctora.nombreCorto}</strong><br /><span class="muted">Pediatra a domicilio en Santiago</span></p>
+    </div>
+    <ul class="links">
+      <li><a class="btn btn--primary" href={ag} target={ext(ag) ? "_blank" : undefined} rel={ext(ag) ? "noopener" : undefined} data-ev="click_agendar" data-sec="enlaces"><Icon name="calendar" />Agendar hora online</a></li>
+      <li><a class="btn btn--whatsapp" href={wa} target={ext(wa) ? "_blank" : undefined} rel={ext(wa) ? "noopener" : undefined} data-ev="click_whatsapp" data-sec="enlaces"><Icon name="whatsapp" />Escribir por WhatsApp</a></li>
+      <li><a class="btn btn--secondary" href={url("/#servicios")}><Icon name="stethoscope" />Ver servicios</a></li>
+      <li><a class="btn btn--secondary" href={url("/la-doctora/")}><Icon name="award" />Conoce a la doctora</a></li>
+      {ig ? <li><a class="btn btn--secondary" href={ig.href} target="_blank" rel="noopener" data-ev="click_red_social" data-sec="instagram"><Icon name="instagram" />Instagram</a></li> : <li class="center"><Todo texto="enlace de Instagram" /></li>}
+      {tt ? <li><a class="btn btn--secondary" href={tt.href} target="_blank" rel="noopener" data-ev="click_red_social" data-sec="tiktok"><Icon name="tiktok" />TikTok</a></li> : <li class="center"><Todo texto="enlace de TikTok" /></li>}
+    </ul>
+    <p class="foot"><a href={url("/")}>nidopediatria.cl</a> · <a href={url("/politica-de-privacidad/")}>Privacidad</a></p>
+  </div>
+</Base>
+<style>
+  .links-page { max-width: 440px; margin: 0 auto; padding: 2.5rem 16px 3rem; text-align: center; }
+  .links-head { display: grid; justify-items: center; gap: .75rem; margin-bottom: 1.75rem; }
+  .links-head :global(.avatar) { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--color-border); }
+  .links-head :global(.links-logo) { width: 150px; height: auto; }
+  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+  .links .btn { width: 100%; min-height: 54px; }
+  .foot { margin-top: 2rem; font-size: var(--fs-sm); color: var(--color-text-muted); }
+  .foot a { display: inline-block; padding: .6rem .25rem; }
+  .center { text-align: center; }
+</style>

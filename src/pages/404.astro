@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+import { paginas } from "../data/paginas";
+import { servicios } from "../data/servicios";
+import { url } from "../lib/links";
+import capi from "../assets/capi.svg?raw";
+const p = paginas.noEncontrada;
+---
+<Base title={p.title} description={p.description} ruta={p.ruta} ogSlug="noEncontrada" noindex>
+  <section class="section">
+    <div class="container narrow center">
+      <div class="capi-404" aria-hidden="true"><Fragment set:html={capi.replace(/<!--[\s\S]*?-->/, "")} /></div>
+      <h1>Ups, esta página no existe</h1>
+      <p class="lead">Capi buscó por todas partes y no la encontró. Quizás alguno de estos enlaces te sirva:</p>
+      <ul class="links-404">
+        <li><a href={url("/")}><Icon name="home" />Inicio</a></li>
+        {servicios.map((s) => <li><a href={url(`/servicios/${s.slug}/`)}><Icon name={s.icon} />{s.nombre}</a></li>)}
+        <li><a href={url("/la-doctora/")}><Icon name="stethoscope" />La doctora</a></li>
+        <li><a href={url("/preguntas-frecuentes/")}><Icon name="chat" />Preguntas frecuentes</a></li>
+      </ul>
+      <BotonWhatsApp seccion="404" mensaje="Hola Capi, no encontré lo que buscaba en la web." />
+    </div>
+  </section>
+</Base>
+<style>
+  .center { text-align: center; }
+  .capi-404 { width: 140px; margin: 0 auto 1rem; }
+  .links-404 { list-style: none; padding: 0; margin: 1.5rem auto 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .links-404 a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; }
+  .links-404 :global(svg) { width: 18px; height: 18px; }
+</style>

@@ -1,0 +1,18 @@
+---
+import { url } from "../lib/links";
+interface Props { items: { nombre: string; ruta: string }[] }
+const items = [{ nombre: "Inicio", ruta: "/" }, ...Astro.props.items];
+---
+<nav class="breadcrumbs" aria-label="Migas de pan">
+  <ol>
+    {items.map((it, i) => (
+      <li>{i < items.length - 1 ? <a href={url(it.ruta)}>{it.nombre}</a> : <span aria-current="page">{it.nombre}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; padding: 0; margin: 0 0 1.25rem; font-size: var(--fs-sm); color: var(--color-text-muted); }
+  .breadcrumbs li + li::before { content: "/"; margin-right: .35rem; color: var(--color-border); }
+  .breadcrumbs a { color: var(--color-text-muted); display: inline-block; padding: .65rem 0; }
+  .breadcrumbs span { padding: .65rem 0; display: inline-block; }
+</style>

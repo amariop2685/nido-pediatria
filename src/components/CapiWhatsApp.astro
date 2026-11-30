@@ -1,0 +1,52 @@
+---
+import { whatsappUrl } from "../lib/links";
+import capi from "../assets/capi.svg?raw";
+const href = whatsappUrl("Hola Capi, quiero agendar una visita de la Dra. Angela para mi hijo/a.");
+const externo = href.startsWith("http");
+---
+<a class="capi-fab" href={href} target={externo ? "_blank" : undefined} rel={externo ? "noopener" : undefined}
+  data-ev="click_whatsapp" data-sec="capi"
+  aria-label="Escribir por WhatsApp a Capi para agendar con la doctora (se abre en una pestaña nueva)">
+  <span class="capi-bubble" aria-hidden="true">¡Hola! Soy Capi · ¿Te ayudo a agendar con la doctora?</span>
+  <span class="capi-circle" aria-hidden="true"><Fragment set:html={capi.replace(/<!--[\s\S]*?-->/, "")} /></span>
+  <span class="capi-tag" aria-hidden="true">WhatsApp</span>
+</a>
+
+<style>
+  .capi-fab {
+    position: fixed; right: 16px; bottom: 88px; z-index: 30;
+    display: flex; flex-direction: column; align-items: center; text-decoration: none;
+  }
+  @media (min-width: 768px) { .capi-fab { right: 28px; bottom: 120px; } }
+  .capi-circle {
+    width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+    border: 1px solid var(--color-border); box-shadow: 0 6px 20px rgba(31,45,92,.16);
+    transition: transform .2s ease;
+  }
+  .capi-circle :global(svg) { width: 50px; height: 50px; }
+  .capi-tag {
+    margin-top: -10px; background: var(--color-whatsapp); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 2px 10px; border-radius: var(--radius-pill); line-height: 1.5;
+  }
+  .capi-bubble {
+    position: absolute; right: calc(100% + 12px); top: 8px; width: 220px;
+    background: #fff; color: var(--color-text); border: 1px solid var(--color-border); border-radius: 16px 16px 4px 16px;
+    padding: .7rem .9rem; font-size: var(--fs-sm); line-height: 1.4; box-shadow: var(--shadow-soft);
+    opacity: 0; transform: translateX(6px); pointer-events: none; transition: opacity .2s, transform .2s;
+    display: none;
+  }
+  @media (hover: hover) and (min-width: 768px) {
+    .capi-bubble { display: block; }
+    .capi-fab:hover .capi-bubble, .capi-fab:focus-visible .capi-bubble { opacity: 1; transform: none; }
+    .capi-fab:hover .capi-circle { transform: translateY(-3px); }
+  }
+  @media (min-width: 768px) {
+    .capi-fab:focus-visible .capi-bubble { display: block; opacity: 1; transform: none; }
+  }
+  .capi-fab:focus-visible { outline: none; }
+  .capi-fab:focus-visible .capi-circle { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .capi-circle, .capi-bubble { transition: none; }
+    .capi-fab:hover .capi-circle { transform: none; }
+  }
+</style>

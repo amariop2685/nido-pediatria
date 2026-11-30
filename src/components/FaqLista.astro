@@ -1,0 +1,17 @@
+---
+import type { FAQ } from "../data/faq";
+import Todo from "./Todo.astro";
+interface Props { faqs: FAQ[]; abiertaPrimera?: boolean }
+const { faqs } = Astro.props;
+---
+<div class="faq">
+  {faqs.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <div class="faq-body">
+        {f.a && <p>{f.a}</p>}
+        {f.todo && <p><Todo texto={f.todo} /></p>}
+      </div>
+    </details>
+  ))}
+</div>

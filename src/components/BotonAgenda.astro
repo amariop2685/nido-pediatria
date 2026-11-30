@@ -1,0 +1,14 @@
+---
+import Icon from "./Icon.astro";
+import { agendaUrl } from "../lib/links";
+interface Props { seccion: string; texto?: string; variante?: "primary" | "secondary"; class?: string }
+const { seccion, texto = "Agendar hora online", variante = "primary", class: cls } = Astro.props;
+const href = agendaUrl(seccion);
+const externo = href.startsWith("http");
+---
+<a class:list={["btn", `btn--${variante}`, cls]} href={href}
+  target={externo ? "_blank" : undefined} rel={externo ? "noopener" : undefined}
+  data-ev="click_agendar" data-sec={seccion}
+  title={externo ? undefined : "TODO: falta la URL de la agenda online (site.ts)"}>
+  <Icon name="calendar" />{texto}{externo && <span class="visually-hidden"> (se abre en una pestaña nueva)</span>}
+</a>

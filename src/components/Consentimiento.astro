@@ -1,0 +1,146 @@
+---
+/**
+ * Banner de cookies propio + carga diferida de GA4, Meta Pixel y TikTok Pixel.
+ * Nada se carga sin consentimiento. Si todos los IDs están en TODO, no se muestra ni carga nada.
+ * Meta y TikTok NO se cargan en páginas con contenido de salud específico (pixelPermitido=false),
+ * y solo reciben eventos de clic sin parámetros (políticas de Meta para salud).
+ */
+import { site, pendiente } from "../config/site";
+import { url } from "../lib/links";
+interface Props { pixelPermitido?: boolean; servicio?: string }
+const { pixelPermitido = true, servicio } = Astro.props;
+const a = site.analytics;
+const cfg = {
+  ga4: pendiente(a.ga4) ? null : a.ga4,
+  meta: pendiente(a.metaPixel) ? null : a.metaPixel,
+  tiktok: pendiente(a.tiktokPixel) ? null : a.tiktokPixel,
+  pixelPermitido,
+  servicio: servicio ?? null,
+};
+const activo = Boolean(cfg.ga4 || cfg.meta || cfg.tiktok);
+---
+{activo && (
+  <Fragment>
+    <script type="application/json" id="nido-analytics" set:html={JSON.stringify(cfg)} />
+    <div class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-titulo" aria-describedby="cookie-texto" hidden>
+      <h2 id="cookie-titulo" class="cookie-title">Cookies</h2>
+      <p id="cookie-texto">Usamos cookies para medir visitas y mejorar el sitio. Solo las activamos si nos das permiso. <a href={url("/politica-de-cookies/")}>Más información</a>.</p>
+      <form class="cookie-config" hidden>
+        <label><input type="checkbox" name="analitica" /> Analítica (Google Analytics)</label>
+        <label><input type="checkbox" name="marketing" /> Publicidad (Meta y TikTok)</label>
+      </form>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn--primary" data-c="aceptar">Aceptar</button>
+        <button type="button" class="btn btn--secondary" data-c="rechazar">Rechazar</button>
+        <button type="button" class="btn btn--secondary" data-c="configurar" aria-expanded="false">Configurar</button>
+      </div>
+    </div>
+  </Fragment>
+)}
+
+<style>
+  .cookie-banner {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; max-width: 520px;
+    background: #fff; border: 1px solid var(--color-border); border-radius: 20px; padding: 1.1rem 1.25rem;
+    box-shadow: 0 10px 40px rgba(31,45,92,.18); font-size: var(--fs-sm);
+  }
+  @media (min-width: 640px) { .cookie-banner { left: 24px; bottom: 24px; } }
+  .cookie-banner[hidden] { display: none; }
+  .cookie-title { font-size: 1.1rem; margin-bottom: .35rem; }
+  .cookie-banner p { margin-bottom: .75rem; color: var(--color-text-muted); }
+  .cookie-config { display: grid; gap: .25rem; margin-bottom: .75rem; }
+  .cookie-config[hidden] { display: none; }
+  .cookie-config label { display: flex; gap: .6rem; align-items: center; min-height: 44px; font-weight: 600; }
+  .cookie-config input { width: 20px; height: 20px; accent-color: var(--color-primary); }
+  .cookie-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cookie-actions .btn { min-height: 44px; padding: .5rem 1.1rem; font-size: var(--fs-sm); flex: 1 1 auto; }
+</style>
+
+<script>
+  type Cfg = { ga4: string | null; meta: string | null; tiktok: string | null; pixelPermitido: boolean; servicio: string | null };
+  type Consent = { analitica: boolean; marketing: boolean; fecha: string };
+  const KEY = "nido-consent-v1";
+  const w = window as any;
+
+  const leer = (): Consent | null => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
+  const guardar = (c: Consent) => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} };
+  const cargarScript = (src: string) => { const s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); };
+
+  let ga = false, meta = false, tt = false;
+
+  function iniciar(cfg: Cfg, c: Consent) {
+    if (c.analitica && cfg.ga4 && !ga) {
+      ga = true;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag("js", new Date());
+      w.gtag("config", cfg.ga4);
+      cargarScript(`https://www.googletagmanager.com/gtag/js?id=${cfg.ga4}`);
+      if (cfg.servicio) w.gtag("event", "ver_servicio", { servicio: cfg.servicio });
+    }
+    if (c.marketing && cfg.pixelPermitido) {
+      if (cfg.meta && !meta) {
+        meta = true;
+        const f: any = (w.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); });
+        if (!w._fbq) w._fbq = f;
+        f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+        cargarScript("https://connect.facebook.net/en_US/fbevents.js");
+        w.fbq("set", "autoConfig", false, cfg.meta); // no captura textos ni botones automáticamente
+        w.fbq("init", cfg.meta);
+        w.fbq("track", "PageView");
+      }
+      if (cfg.tiktok && !tt) {
+        tt = true;
+        const q: any = (w.ttq = w.ttq || []);
+        q.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie"];
+        q.setAndDefer = (t: any, e: string) => { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
+        q.methods.forEach((m: string) => q.setAndDefer(q, m));
+        q._i = { [cfg.tiktok]: [] }; q._t = { [cfg.tiktok]: +new Date() }; q._o = { [cfg.tiktok]: {} };
+        cargarScript(`https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${cfg.tiktok}&lib=ttq`);
+        q.page();
+      }
+    }
+  }
+
+  const el = document.getElementById("nido-analytics");
+  if (el) {
+    const cfg: Cfg = JSON.parse(el.textContent || "{}");
+    const banner = document.querySelector<HTMLElement>(".cookie-banner")!;
+    const form = banner.querySelector<HTMLFormElement>(".cookie-config")!;
+    const btnConfig = banner.querySelector<HTMLButtonElement>('[data-c="configurar"]')!;
+    const decidir = (analitica: boolean, marketing: boolean) => {
+      const c = { analitica, marketing, fecha: new Date().toISOString() };
+      guardar(c); banner.hidden = true; iniciar(cfg, c);
+    };
+    const abrir = () => {
+      const c = leer();
+      (form.elements.namedItem("analitica") as HTMLInputElement).checked = !!c?.analitica;
+      (form.elements.namedItem("marketing") as HTMLInputElement).checked = !!c?.marketing;
+      banner.hidden = false;
+    };
+    banner.addEventListener("click", (e) => {
+      const accion = (e.target as HTMLElement).closest("button")?.dataset.c;
+      if (accion === "aceptar") decidir(true, true);
+      if (accion === "rechazar") decidir(false, false);
+      if (accion === "configurar") {
+        if (form.hidden) { form.hidden = false; btnConfig.textContent = "Guardar selección"; btnConfig.setAttribute("aria-expanded", "true"); }
+        else decidir((form.elements.namedItem("analitica") as HTMLInputElement).checked, (form.elements.namedItem("marketing") as HTMLInputElement).checked);
+      }
+    });
+    document.querySelectorAll("[data-abrir-cookies]").forEach((b) => b.addEventListener("click", abrir));
+
+    const c = leer();
+    if (c) iniciar(cfg, c); else banner.hidden = false;
+
+    // Eventos de clic: solo nombre + sección genérica. Nunca datos personales ni de salud.
+    document.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLElement>("[data-ev]");
+      if (!a) return;
+      const ev = a.dataset.ev!, sec = a.dataset.sec || "";
+      if (ga && w.gtag) w.gtag("event", ev, ev === "click_red_social" ? { red: sec } : { seccion: sec });
+      const estandar = ev === "click_agendar" ? "Lead" : ev === "click_whatsapp" ? "Contact" : null;
+      if (estandar && meta && w.fbq) w.fbq("track", estandar);
+      if (estandar && tt && w.ttq) w.ttq.track(estandar);
+    });
+  }
+</script>

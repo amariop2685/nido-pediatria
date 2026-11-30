@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import DoctoraResumen from "../components/DoctoraResumen.astro";
+import BotonAgenda from "../components/BotonAgenda.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+import Icon from "../components/Icon.astro";
+import Todo from "../components/Todo.astro";
+import { paginas } from "../data/paginas";
+import { servicios } from "../data/servicios";
+import { schemaNegocio, schemaDoctora } from "../lib/schema";
+import { url } from "../lib/links";
+import retrato from "../assets/fotos/retrato-cuadrado.jpg";
+import logo from "../assets/logo.svg";
+
+const p = paginas.doctora;
+const areas = [
+  { icon: "alert", titulo: "Urgencias pediátricas", texto: "Experiencia evaluando niños con cuadros agudos y reconociendo a tiempo los signos de alarma." },
+  { icon: "home", titulo: "Atención primaria", texto: "Controles de niño sano, seguimiento del crecimiento y acompañamiento a las familias en cada etapa." },
+  { icon: "stethoscope", titulo: "Consulta ambulatoria", texto: "Manejo de enfermedades frecuentes de la infancia y seguimiento de condiciones de larga duración." },
+] as const;
+---
+<Base title={p.title} description={p.description} ruta={p.ruta} ogSlug="doctora" tipo="profile"
+  breadcrumbs={[{ nombre: "La doctora", ruta: p.ruta }]}
+  jsonLd={[schemaDoctora(retrato.src), schemaNegocio(retrato.src, logo.src)]}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ nombre: "La doctora", ruta: p.ruta }]} />
+      <DoctoraResumen encabezado="h1" mostrarBoton={false} />
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="t-exp">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Experiencia</span>
+        <h2 id="t-exp">Más de 12 años cuidando la salud de niños en Chile</h2>
+        <p class="lead">Su recorrido en distintos niveles de atención le permite mirar a cada niño de forma integral: desde el control sano hasta el cuadro agudo que no puede esperar.</p>
+      </div>
+      <ul class="areas">
+        {areas.map((a) => (
+          <li class="card"><span class="icon-bubble"><Icon name={a.icon} /></span><h3>{a.titulo}</h3><p class="muted">{a.texto}</p></li>
+        ))}
+      </ul>
+      <p class="mt"><Todo texto="bio personal de la doctora en sus palabras (por qué eligió la pediatría y la atención a domicilio)" /></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-srv">
+    <div class="container narrow center">
+      <h2 id="t-srv">¿En qué te puede ayudar?</h2>
+      <ul class="chips center-chips">
+        {servicios.map((s) => <li><a href={url(`/servicios/${s.slug}/`)}>{s.nombre}</a></li>)}
+      </ul>
+      <div class="btn-row center">
+        <BotonAgenda seccion="la_doctora" />
+        <BotonWhatsApp seccion="la_doctora" variante="secondary" mensaje="Hola Capi, quiero agendar una visita con la Dra. Angela." />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .areas { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 900px) { .areas { grid-template-columns: repeat(3, 1fr); } }
+  .areas h3 { margin: 1rem 0 .4rem; }
+  .center { text-align: center; justify-content: center; }
+  .center-chips { justify-content: center; margin: 1.5rem 0 2rem; }
+  .center-chips a { color: inherit; text-decoration: none; display: inline-block; padding: .2rem 0; }
+  .mt { margin-top: 1.5rem; }
+</style>

@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Todo from "../components/Todo.astro";
+import { paginas } from "../data/paginas";
+import { analiticaActiva } from "../config/site";
+import { url } from "../lib/links";
+const p = paginas.cookies;
+---
+<Base title={p.title} description={p.description} ruta={p.ruta} ogSlug="cookies"
+  breadcrumbs={[{ nombre: "Política de cookies", ruta: p.ruta }]}>
+  <section class="section">
+    <div class="container prose">
+      <Breadcrumbs items={[{ nombre: "Política de cookies", ruta: p.ruta }]} />
+      <h1>Política de cookies</h1>
+      <p><Todo texto="revisión legal" /></p>
+
+      <h2>Qué son las cookies</h2>
+      <p>Las cookies son pequeños archivos que un sitio guarda en tu navegador para recordar información sobre tu visita. Algunas son necesarias para que el sitio funcione y otras sirven para medir visitas o anuncios.</p>
+
+      <h2>Cookies que usamos</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de cookies">
+        <table>
+          <thead><tr><th scope="col">Nombre</th><th scope="col">Proveedor</th><th scope="col">Finalidad</th><th scope="col">Duración</th></tr></thead>
+          <tbody>
+            <tr><td>nido-consent-v1 (almacenamiento local)</td><td>Nido Pediatría</td><td>Necesaria. Recuerda tu decisión sobre las cookies.</td><td>Hasta que la borres</td></tr>
+            <tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Analítica. Cuenta visitas y mide cómo se usa el sitio.</td><td>Hasta 2 años</td></tr>
+            <tr><td>_fbp</td><td>Meta</td><td>Publicidad. Mide la efectividad de anuncios en Facebook e Instagram.</td><td>3 meses</td></tr>
+            <tr><td>_ttp</td><td>TikTok</td><td>Publicidad. Mide la efectividad de anuncios en TikTok.</td><td>Hasta 13 meses</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Las cookies de analítica y publicidad solo se activan si las aceptas. Las de publicidad no se cargan en las páginas de servicios médicos específicos, y nunca enviamos datos de salud a estas plataformas.</p>
+
+      <h2>Cómo cambiar tu preferencia</h2>
+      {analiticaActiva()
+        ? <p>Puedes cambiar tu decisión cuando quieras con el botón <button type="button" class="link-inline" data-abrir-cookies>Configurar cookies</button>, que también está al final de cada página.</p>
+        : <p>Por ahora este sitio no usa cookies de analítica ni de publicidad.</p>}
+      <p>También puedes borrar o bloquear las cookies desde la configuración de tu navegador.</p>
+
+      <p>Para más información sobre cómo tratamos tus datos, revisa la <a href={url("/politica-de-privacidad/")}>Política de privacidad</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: 16px; margin-bottom: 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); min-width: 560px; }
+  th, td { text-align: left; padding: .75rem 1rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  th { background: var(--color-bg-alt); color: var(--color-primary); }
+  tr:last-child td { border-bottom: 0; }
+  .link-inline { background: none; border: 0; padding: 0; font: inherit; color: var(--color-primary); text-decoration: underline; cursor: pointer; min-height: 24px; }
+</style>

@@ -1,0 +1,8 @@
+---
+/** Íconos de línea SVG inline (sin librerías). Decorativos por defecto (aria-hidden). */
+import { iconos as paths, type IconName } from "../data/iconos";
+interface Props { name: IconName; class?: string; label?: string }
+
+const { name, class: cls, label } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden={label ? undefined : "true"} role={label ? "img" : undefined} aria-label={label} focusable="false" set:html={paths[name]} />

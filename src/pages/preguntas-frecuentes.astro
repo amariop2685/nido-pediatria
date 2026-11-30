@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FaqLista from "../components/FaqLista.astro";
+import BotonAgenda from "../components/BotonAgenda.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+import { paginas } from "../data/paginas";
+import { faqGenerales, faqExtra } from "../data/faq";
+import { schemaFAQ } from "../lib/schema";
+
+const p = paginas.faq;
+const todas = [...faqGenerales, ...faqExtra];
+---
+<Base title={p.title} description={p.description} ruta={p.ruta} ogSlug="faq"
+  breadcrumbs={[{ nombre: "Preguntas frecuentes", ruta: p.ruta }]} jsonLd={[schemaFAQ(todas)]}>
+  <section class="section">
+    <div class="container narrow">
+      <Breadcrumbs items={[{ nombre: "Preguntas frecuentes", ruta: p.ruta }]} />
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h1>Preguntas frecuentes sobre el pediatra a domicilio</h1>
+      <p class="lead">Si no encuentras tu respuesta, escríbenos por WhatsApp y te ayudamos.</p>
+      <FaqLista faqs={todas} />
+      <div class="btn-row mt">
+        <BotonAgenda seccion="faq" />
+        <BotonWhatsApp seccion="faq" variante="secondary" mensaje="Hola Capi, tengo una pregunta sobre la visita a domicilio." />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>.mt { margin-top: 2rem; }</style>

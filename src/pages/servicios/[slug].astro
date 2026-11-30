@@ -1,0 +1,141 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import BotonAgenda from "../../components/BotonAgenda.astro";
+import BotonWhatsApp from "../../components/BotonWhatsApp.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqLista from "../../components/FaqLista.astro";
+import { servicios, type Servicio } from "../../data/servicios";
+import { site } from "../../config/site";
+import { url, comunasTexto } from "../../lib/links";
+import { schemaFAQ } from "../../lib/schema";
+import visita from "../../assets/fotos/visita-domicilio.jpg";
+
+export function getStaticPaths() {
+  return servicios.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Servicio };
+const otros = servicios.filter((o) => o.slug !== s.slug);
+const ruta = `/servicios/${s.slug}/`;
+const servicioSchema = {
+  "@context": "https://schema.org",
+  "@type": s.schemaTipo,
+  name: s.h1,
+  description: s.seo.description,
+  url: new URL(ruta, site.dominio).href,
+  provider: { "@id": `${site.dominio}/#consulta` },
+};
+const esControlSano = s.slug === "control-sano-a-domicilio";
+---
+<Base title={s.seo.title} description={s.seo.description} ruta={ruta} ogSlug={s.slug}
+  breadcrumbs={[{ nombre: "Servicios", ruta: "/#servicios" }, { nombre: s.nombre, ruta }]}
+  jsonLd={[servicioSchema, schemaFAQ(s.faqs)]} pixelPermitido={false} servicio={s.slug}>
+  <Fragment set:html="<!-- REVISAR: validar con la doctora -->" />
+
+  <section class="section srv-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ nombre: "Servicios", ruta: "/#servicios" }, { nombre: s.nombre, ruta }]} />
+      <div class="srv-head">
+        <span class="icon-bubble"><Icon name={s.icon} /></span>
+        <div>
+          <span class="eyebrow">{s.nombre} · {site.doctora.nombreCorto}</span>
+          <h1>{s.h1}</h1>
+        </div>
+      </div>
+      <div class="prose">
+        {s.intro.map((t) => <p class="lead-p">{t}</p>)}
+      </div>
+      <div class="btn-row">
+        <BotonAgenda seccion="servicio" />
+        <BotonWhatsApp seccion="servicio" variante="secondary" mensaje={s.whatsappMensaje} />
+      </div>
+    </div>
+  </section>
+
+  {esControlSano && (
+    <div class="container">
+      <div class="band">
+        <Picture src={visita} formats={["avif", "webp"]} widths={[480, 800, 1152]} sizes="(min-width: 1180px) 1116px, 94vw"
+          alt="La pediatra examina con su estetoscopio a una bebé sonriente sentada en brazos de su mamá, en el living de su casa" />
+      </div>
+    </div>
+  )}
+
+  <section class="section section--tight">
+    <div class="container srv-grid">
+      <div class="prose">
+        <h2>Qué incluye</h2>
+        <ul class="checks">{s.incluye.map((t) => <li><Icon name="checkCircle" />{t}</li>)}</ul>
+
+        <h2>Cuándo consultar</h2>
+        <p>{s.cuandoConsultar.intro}</p>
+        <ul>{s.cuandoConsultar.items.map((t) => <li>{t}</li>)}</ul>
+
+        {s.aviso && (
+          <p class="aviso" role="note"><Icon name="alert" /><span>{s.aviso}</span></p>
+        )}
+
+        <h2>Cómo es la visita</h2>
+        {s.visita.map((t) => <p>{t}</p>)}
+        <p>Atendemos a domicilio en {comunasTexto()}. El valor de la consulta es {site.precioConsulta} y al final recibes la boleta para pedir el reembolso según tu plan.</p>
+
+        <h2>Preguntas frecuentes</h2>
+        <FaqLista faqs={s.faqs} />
+      </div>
+
+      <aside class="srv-aside" aria-label="Agendar">
+        <div class="card sticky">
+          <h2 class="aside-title">Agenda tu visita</h2>
+          <p class="muted">Consulta a domicilio: <strong class="price-inline">{site.precioConsulta}</strong></p>
+          <div class="aside-btns">
+            <BotonAgenda seccion="servicio_lateral" />
+            <BotonWhatsApp seccion="servicio_lateral" mensaje={s.whatsappMensaje} />
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="t-otros">
+    <div class="container">
+      <h2 id="t-otros">Otros servicios a domicilio</h2>
+      <ul class="otros">
+        {otros.map((o) => (
+          <li><a href={url(`/servicios/${o.slug}/`)}><span class="icon-bubble"><Icon name={o.icon} /></span><span>{o.nombre}</span><Icon name="arrowRight" class="arrow" /></a></li>
+        ))}
+        <li><a href={url("/la-doctora/")}><span class="icon-bubble"><Icon name="stethoscope" /></span><span>Conoce a la doctora</span><Icon name="arrowRight" class="arrow" /></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .srv-hero { padding-bottom: 2rem; }
+  .srv-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+  .srv-head .icon-bubble { margin-top: .35rem; }
+  @media (max-width: 639px) { .srv-head .icon-bubble { display: none; } }
+  .lead-p { font-size: var(--fs-lg); color: var(--color-text-muted); }
+  .srv-hero .btn-row { margin-top: 1.5rem; }
+  .section--tight { padding-top: 2rem; }
+  .band { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 16 / 7; background: var(--color-bg-alt); }
+  .band :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  @media (max-width: 639px) { .band { aspect-ratio: 4 / 3; } }
+  .srv-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 1024px) { .srv-grid { grid-template-columns: 1fr 340px; gap: 4rem; } }
+  .srv-grid .prose h2:first-child { margin-top: 0; }
+  .aviso { display: flex; gap: .75rem; padding: 1rem 1.25rem; border: 1px solid var(--color-border); border-left: 4px solid var(--color-accent); border-radius: var(--radius-sm); background: #fff; }
+  .aviso :global(svg) { width: 22px; height: 22px; color: var(--color-accent); flex: none; margin-top: 3px; }
+  .sticky { position: sticky; top: calc(var(--header-h) + 24px); }
+  .aside-title { font-size: 1.35rem; margin-bottom: .4rem; }
+  .price-inline { color: var(--color-primary); font-size: 1.15rem; }
+  .aside-btns { display: grid; gap: .6rem; margin-top: 1rem; }
+  .aside-btns :global(.btn) { width: 100%; }
+  .otros { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .otros { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .otros { grid-template-columns: repeat(3, 1fr); } }
+  .otros a { display: flex; align-items: center; gap: 1rem; background: #fff; border: 1px solid var(--color-border); border-radius: 18px; padding: .9rem 1rem; text-decoration: none; font-weight: 700; color: var(--color-primary); min-height: 44px; }
+  .otros a:hover { border-color: var(--color-primary); }
+  .otros .icon-bubble { width: 44px; height: 44px; border-radius: 12px; }
+  .otros :global(.arrow) { width: 20px; height: 20px; margin-left: auto; color: var(--color-accent); }
+</style>

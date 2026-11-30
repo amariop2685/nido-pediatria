@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import BotonAgenda from "../components/BotonAgenda.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
+import Icon from "../components/Icon.astro";
+import { paginas } from "../data/paginas";
+import { site } from "../config/site";
+import { comunasTexto } from "../lib/links";
+
+const p = paginas.zona;
+---
+<Base title={p.title} description={p.description} ruta={p.ruta} ogSlug="zona"
+  breadcrumbs={[{ nombre: "Zona de atención", ruta: p.ruta }]}>
+  <section class="section">
+    <div class="container prose">
+      <Breadcrumbs items={[{ nombre: "Zona de atención", ruta: p.ruta }]} />
+      <span class="eyebrow">Zona de atención</span>
+      <h1>Pediatra a domicilio en Ñuñoa, Providencia, La Reina y Las Condes</h1>
+      <p class="lead">La {site.doctora.nombreCorto} atiende a domicilio en {comunasTexto()}, en Santiago. Ella va a tu casa con todo lo necesario para una evaluación pediátrica completa, para que tu hijo no tenga que salir.</p>
+
+      <h2>Comunas que cubrimos</h2>
+      <ul class="comunas">
+        {site.comunas.map((c) => (
+          <li><Icon name="mapPin" /><span><strong>Pediatra a domicilio en {c}</strong></span></li>
+        ))}
+      </ul>
+
+      <h2>¿Vives en otra comuna?</h2>
+      <p>Si estás cerca de estas comunas, escríbenos por WhatsApp antes de agendar y te confirmamos si podemos llegar a tu dirección.</p>
+
+      <h2>Cómo agendar</h2>
+      <p>Elige día y hora en la agenda online, disponible las 24 horas, o escríbenos por WhatsApp. Al reservar te pediremos la dirección de la visita, que solo usamos para llegar a tu casa. El valor de la consulta es {site.precioConsulta}.</p>
+      <div class="btn-row">
+        <BotonAgenda seccion="zona" />
+        <BotonWhatsApp seccion="zona" variante="secondary" mensaje="Hola Capi, quiero saber si llegan a mi comuna." />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .comunas { list-style: none; padding: 0; display: grid; gap: .75rem; }
+  @media (min-width: 640px) { .comunas { grid-template-columns: 1fr 1fr; } }
+  .comunas li { display: flex; gap: .75rem; align-items: center; border: 1px solid var(--color-border); border-radius: 16px; padding: 1rem 1.1rem; margin: 0; }
+  .comunas :global(svg) { width: 22px; height: 22px; color: var(--color-accent); flex: none; }
+  .comunas strong { color: var(--color-primary); }
+</style>
