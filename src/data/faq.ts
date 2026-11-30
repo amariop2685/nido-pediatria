@@ -36,7 +36,7 @@ export const faqGenerales: FAQ[] = [
   },
   {
     q: "¿Puedo anular mi hora?",
-    a: `Sí. Como la hora se reserva y se paga en línea, tienes derecho a retracto según la Ley 19.496 sobre Protección de los Derechos de los Consumidores: puedes anularla sin indicar el motivo dentro de los 10 días siguientes a la reserva, siempre que sea antes de la visita. Te devolvemos el total pagado, en un plazo máximo de 45 días. Para anular, escríbenos por WhatsApp o a ${site.email}.`,
+    a: `Sí. Puedes anular tu hora sin indicar el motivo, avisando con al menos ${site.anulacionAnticipacion} de anticipación a la visita, y te devolvemos el total pagado en un plazo máximo de 45 días, como establece el derecho a retracto de la Ley 19.496 sobre Protección de los Derechos de los Consumidores. Para anular, escríbenos por WhatsApp o a ${site.email}.`,
   },
   {
     q: "¿Qué hago si es una urgencia?",

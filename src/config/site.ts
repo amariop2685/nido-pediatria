@@ -45,6 +45,8 @@ export const site = {
   mediosDePago: "El pago se hace por adelantado, en línea, al reservar tu hora en la agenda online.",
   /** Rango de edad que atiende la doctora. */
   edadAtencion: "desde recién nacidos hasta los 14 años",
+  /** Anticipación mínima para anular una hora. */
+  anulacionAnticipacion: "2 horas",
   comunas: ["Ñuñoa", "Providencia", "La Reina", "Las Condes", "Macul"],
   redes: {
     instagram: "https://www.instagram.com/nido_pediatria/",

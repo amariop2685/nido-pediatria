@@ -29,7 +29,7 @@ Ya cargados: agenda (Reservo, con UTM), WhatsApp, correo, horario, Instagram, ed
 
 ## Legal (`src/pages/politica-de-privacidad.astro` y `politica-de-cookies.astro`)
 
-- **Revisión de un abogado** de la respuesta "¿Puedo anular mi hora?" (`src/data/faq.ts`, derecho a retracto Ley 19.496 art. 3 bis) y de que Reservo muestre esa condición antes del pago.
+- **Revisión de un abogado** de la respuesta "¿Puedo anular mi hora?" (`src/data/faq.ts`: anulación con 2 horas de anticipación y derecho a retracto Ley 19.496 art. 3 bis); definir qué pasa con anulaciones tardías o inasistencias, y de que Reservo muestre esa condición antes del pago.
 - **Revisión de un abogado** de ambas políticas (borrador según Ley 19.628 y Ley 21.719).
 - Definir quién es el responsable del tratamiento (persona natural o sociedad) y qué datos de identificación corresponde publicar.
 - Plazos de conservación de los datos.

@@ -65,7 +65,7 @@ https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4P
 | `/duracion` | ⏱️ Cada visita dura al menos 30 minutos, con tiempo para conversar, examinar a tu hijo y resolver tus dudas sin apuro. |
 | `/valor` | 💳 La consulta a domicilio cuesta $70.000. Se paga por adelantado, en línea, al reservar la hora. Al final te entregamos la boleta para que pidas el reembolso según tu plan. |
 | `/pago` | 💳 El pago se hace por adelantado, en línea, al reservar tu hora en la agenda: https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4PX?utm_source=whatsapp&utm_medium=mensaje&utm_campaign=respuesta |
-| `/anular` | Puedes anular tu hora sin indicar el motivo dentro de los 10 días siguientes a la reserva, siempre que sea antes de la visita (derecho a retracto, Ley 19.496). Te devolvemos el total pagado, en un plazo máximo de 45 días. Escríbenos aquí o a hola@nidopediatria.cl para anular. |
+| `/anular` | Puedes anular tu hora sin indicar el motivo, avisando con al menos 2 horas de anticipación a la visita. Te devolvemos el total pagado en un plazo máximo de 45 días (derecho a retracto, Ley 19.496). Escríbenos aquí o a hola@nidopediatria.cl para anular. |
 | `/requisitos` | 🏠 Para la visita necesitamos: un adulto responsable presente; acceso a un baño con agua potable, jabón y toalla limpia o de papel; un espacio donde tu hijo pueda recostarse; buena luz; mascotas controladas, y un espacio tranquilo, con poco ruido. |
 | `/horario` | 🕒 Atendemos de lunes a jueves de 18:30 a 20:00, y sábados y domingos de 9:00 a 16:00. |
 | `/faq` | ❓ Aquí están las respuestas a las preguntas más comunes: https://amariop2685.github.io/nido-pediatria/preguntas-frecuentes/ |
@@ -87,4 +87,6 @@ https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4P
 - El proveedor debe **devolver lo pagado, sin retener gastos, antes de 45 días** desde que se comunica el retracto.
 - Si no se envía la **confirmación escrita** de la reserva (art. 12 A), el plazo sube a **90 días**. Comprueba que Reservo envíe la confirmación por correo.
 - La ley permite que el proveedor de servicios **excluya** el retracto, pero tiene que informarlo de forma clara y destacada antes del pago (Decreto 52 de 2024). Como pediste aplicar lo que dice la ley, el sitio **no** lo excluye.
+- **Política de Nido:** se anula con al menos **2 horas de anticipación** a la visita, con devolución total. Es más amplia que el mínimo legal, que da 10 días desde la reserva, porque se aplica sin importar cuándo se reservó. Pero en las últimas 2 horas acota el retracto, así que debe informarse de forma clara **antes del pago** (Decreto 52).
+- **Por definir:** qué pasa si se anula con menos de 2 horas o si nadie recibe a la doctora (se cobra, se reagenda, etc.).
 - Recomendación: copia el texto de `/anular` en la descripción de los tratamientos de Reservo, para que el paciente lo vea antes de pagar. Que un abogado lo revise junto con la política de privacidad.
