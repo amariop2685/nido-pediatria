@@ -1,0 +1,32 @@
+; Registros DNS de nidopediatria.cl
+; Para importar en Cloudflare: DNS → Records → Import and Export → Import DNS records.
+; Al importar, DESMARCA "Proxy imported DNS records" (GitHub Pages necesita "DNS only").
+;
+; Lo que se pone en NIC.cl son SOLO los dos servidores de nombre que te da Cloudflare,
+; no estos registros.
+
+$ORIGIN nidopediatria.cl.
+$TTL 3600
+
+; --- Sitio web (GitHub Pages) ---
+@     IN  A      185.199.108.153
+@     IN  A      185.199.109.153
+@     IN  A      185.199.110.153
+@     IN  A      185.199.111.153
+@     IN  AAAA   2606:50c0:8000::153
+@     IN  AAAA   2606:50c0:8001::153
+@     IN  AAAA   2606:50c0:8002::153
+@     IN  AAAA   2606:50c0:8003::153
+www   IN  CNAME  amariop2685.github.io.
+
+; --- Correo (Zoho Mail, centro de datos zoho.com) ---
+@     IN  TXT    "zoho-verification=zb20132194.zmverify.zoho.com"
+@     IN  MX 10  mx.zoho.com.
+@     IN  MX 20  mx2.zoho.com.
+@     IN  MX 50  mx3.zoho.com.
+@     IN  TXT    "v=spf1 include:zohomail.com ~all"
+_dmarc IN TXT    "v=DMARC1; p=none"
+
+; --- Pendientes (se agregan después, con los valores exactos que muestre cada panel) ---
+; DKIM de Zoho:          TXT  <selector>._domainkey   "v=DKIM1; k=rsa; p=..."   (Zoho → Dominios → DKIM)
+; Verificación GitHub:   TXT  _github-pages-challenge-amariop2685   "<código>"   (GitHub → Settings → Pages → Add a domain)

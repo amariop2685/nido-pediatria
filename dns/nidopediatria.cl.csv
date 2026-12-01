@@ -1,0 +1,16 @@
+Tipo,Nombre,Contenido,Prioridad,TTL,Proxy
+A,@,185.199.108.153,,Auto,DNS only
+A,@,185.199.109.153,,Auto,DNS only
+A,@,185.199.110.153,,Auto,DNS only
+A,@,185.199.111.153,,Auto,DNS only
+AAAA,@,2606:50c0:8000::153,,Auto,DNS only
+AAAA,@,2606:50c0:8001::153,,Auto,DNS only
+AAAA,@,2606:50c0:8002::153,,Auto,DNS only
+AAAA,@,2606:50c0:8003::153,,Auto,DNS only
+CNAME,www,amariop2685.github.io,,Auto,DNS only
+TXT,@,zoho-verification=zb20132194.zmverify.zoho.com,,Auto,
+MX,@,mx.zoho.com,10,Auto,
+MX,@,mx2.zoho.com,20,Auto,
+MX,@,mx3.zoho.com,50,Auto,
+TXT,@,v=spf1 include:zohomail.com ~all,,Auto,
+TXT,_dmarc,v=DMARC1; p=none,,Auto,

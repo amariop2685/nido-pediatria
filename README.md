@@ -55,7 +55,7 @@ node scripts/auditar.mjs           # revisa en dist/ títulos, descripciones, H1
 
 ### Antes de tener el dominio activo
 
-Mientras `nidopediatria.cl` no apunte a GitHub, el workflow publica en `https://amariop2685.github.io/nido-pediatria/` usando las variables `SITE_URL` y `BASE_PATH` (bloque `env` en `.github/workflows/deploy.yml`). **Cuando el dominio esté activo, borra ese bloque `env`** y configura el dominio en Settings → Pages. Todas las rutas internas funcionan con ambas variantes. Las URL canónicas y las de la imagen para redes siempre apuntan a `nidopediatria.cl`, así que la vista previa en redes recién funcionará con el dominio activo.
+El sitio se publica en `https://nidopediatria.cl/` (dominio configurado en Settings → Pages). Si alguna vez necesitas publicarlo en `https://<usuario>.github.io/<repo>/`, define en el job `build` del workflow las variables `SITE_URL` y `BASE_PATH`; todas las rutas internas funcionan con ambas variantes.
 
 ## DNS en NIC Chile
 

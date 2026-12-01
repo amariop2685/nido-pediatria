@@ -3,8 +3,7 @@
 Textos listos para copiar en la app **WhatsApp Business** del número +56 9 5885 8725.
 Se configuran en el teléfono: **Configuración → Herramientas para la empresa**.
 
-> **Enlaces:** mientras `nidopediatria.cl` no esté activo, usa los enlaces de `amariop2685.github.io`. Cuando el dominio funcione, cambia
-> `https://amariop2685.github.io/nido-pediatria/` por `https://nidopediatria.cl/` en todos los mensajes.
+> **Enlaces:** el sitio ya está en `https://nidopediatria.cl/`.
 >
 > El enlace de la agenda lleva `utm_source=whatsapp`. Así, en Google Analytics y en Reservo distingues las reservas que llegan por WhatsApp de las que llegan por el botón de la web, que usa `utm_campaign=header`.
 
@@ -15,7 +14,7 @@ https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4P
 
 **Enlace a preguntas frecuentes**
 ```
-https://amariop2685.github.io/nido-pediatria/preguntas-frecuentes/
+https://nidopediatria.cl/preguntas-frecuentes/
 ```
 
 ---
@@ -35,7 +34,7 @@ https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4P
 🕑 Si no puedes recibir la visita, anula con al menos 2 horas de anticipación, para que la doctora no se traslade en vano. Te devolvemos el total pagado (Ley 19.496).
 
 ❓ Preguntas frecuentes:
-https://amariop2685.github.io/nido-pediatria/preguntas-frecuentes/
+https://nidopediatria.cl/preguntas-frecuentes/
 
 Si tu hijo tiene dificultad para respirar, convulsiones o decaimiento importante, acude de inmediato a urgencias o llama al 131.
 ```
@@ -69,7 +68,7 @@ https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4P
 | `/anular` | Puedes anular tu hora sin indicar el motivo, avisando con al menos 2 horas de anticipación a la visita, para que la doctora no se traslade en vano y otra familia pueda usar esa hora. Te devolvemos el total pagado en un plazo máximo de 45 días (derecho a retracto, Ley 19.496). Escríbenos aquí o a hola@nidopediatria.cl para anular. |
 | `/requisitos` | 🏠 Para la visita necesitamos: un adulto responsable presente; acceso a un baño con agua potable, jabón y toalla limpia o de papel; un espacio donde tu hijo pueda recostarse; buena luz; mascotas controladas, y un espacio tranquilo, con poco ruido. |
 | `/horario` | 🕒 Atendemos de lunes a jueves de 18:30 a 20:00, y sábados y domingos de 9:00 a 16:00. |
-| `/faq` | ❓ Aquí están las respuestas a las preguntas más comunes: https://amariop2685.github.io/nido-pediatria/preguntas-frecuentes/ |
+| `/faq` | ❓ Aquí están las respuestas a las preguntas más comunes: https://nidopediatria.cl/preguntas-frecuentes/ |
 | `/urgencia` | ⚠️ Si tu hijo tiene dificultad para respirar, convulsiones o decaimiento importante, no esperes la visita: acude de inmediato a urgencias o llama al 131. |
 
 ## 4. Perfil de empresa
@@ -80,7 +79,7 @@ https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4P
 - **Horario:** lunes a jueves de 18:30 a 20:00, y sábados y domingos de 9:00 a 16:00.
 - **Correo:** hola@nidopediatria.cl
 - **Sitio web 1:** `https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4PX?utm_source=whatsapp&utm_medium=perfil&utm_campaign=perfil`
-- **Sitio web 2:** `https://amariop2685.github.io/nido-pediatria/?utm_source=whatsapp&utm_medium=perfil&utm_campaign=perfil` (cambiar por `nidopediatria.cl` cuando esté activo)
+- **Sitio web 2:** `https://nidopediatria.cl/?utm_source=whatsapp&utm_medium=perfil&utm_campaign=perfil`
 
 ## Anulación y derecho a retracto: lo que dice la ley
 
