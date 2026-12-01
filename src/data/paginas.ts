@@ -26,7 +26,7 @@ export const paginas = {
     ruta: "/la-doctora/",
     title: "Dra. Angela Acosta, pediatra a domicilio | Nido Pediatría",
     description:
-      "Conoce a la Dra. Angela Acosta, pediatra especialista de la U. de Valparaíso con más de 12 años atendiendo niños en Chile. Agenda una visita en tu casa.",
+      "Conoce a la Dra. Angela Acosta, pediatra especialista de la U. de Valparaíso con más de 12 años atendiendo niños. Agenda una visita en tu casa.",
     ogTitulo: "Conoce a la Dra. Angela Acosta",
   },
   zona: {

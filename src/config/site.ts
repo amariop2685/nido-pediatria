@@ -21,7 +21,7 @@ export const site = {
       "Cursos SOCHIPE: lactancia materna, recién nacido, salud mental adolescente, reumatología pediátrica, asma y gastroenterología",
     ],
     experiencia:
-      "Más de 12 años atendiendo niños en Chile, en urgencias, atención primaria y consulta ambulatoria.",
+      "Más de 12 años atendiendo niños, en urgencias, atención primaria y consulta ambulatoria.",
   },
   agendaUrl: "https://agendamiento.reservo.cl/makereserva/agenda/H0wY1Ae0C1PuN63h0g819A1976e4PX", // Reservo
   /** Pon true solo si comprobaste que la agenda acepta ?utm_... sin romperse. */
